@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوقات الصلاة 2027 — Aberdeen Prayer Times (Syria 2025 Visual Identity)</title>
+<style>
+  /* Official Syria 2025 Visual Identity Typeface — Qomra Arabic */
+  @font-face {
+    font-family: 'itfQomraArabic';
+    src: url('./syria-vi/itfQomraArabic-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'itfQomraArabic';
+    src: url('./syria-vi/itfQomraArabic-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'itfQomraArabic';
+    src: url('./syria-vi/itfQomraArabic-Medium.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'itfQomraArabic';
+    src: url('./syria-vi/itfQomraArabic-Bold.otf') format('opentype');
+    font-weight: 700 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    /* Official Syria 2025 Color Palette (visual-identity.momc.gov.sy) */
+    --pineal-1: #126E70;
+    --pineal-2: #52B5AB;
+    --pineal-3: #9EE5DC;
+    --pineal-4: #D9FFFA;
+    --aramos-1: #8C7F6D;
+    --aramos-2: #CBBBA0;
+    --aramos-3: #E5DCC3;
+    --aramos-4: #F7F4F0;
+    --cedar-1:  #295B56;
+    --cedar-2:  #4F736E;
+    --cedar-3:  #6D807D;
+    --mulbrys-1:#421A2A;
+    --mulbrys-2:#705163;
+    --mulbrys-3:#896A7D;
+    --mulbrys-4:#DBC8D4;
+    --coast-1:  #424A4E;
+    --coast-2:  #495760;
+    --coast-3:  #83949B;
+    --coast-4:  #E7EFF2;
+    --stone-1:  #464037;
+    --stone-2:  #665E50;
+    --stone-3:  #736E62;
+    --star-red: #CE1126;
+
+    --ink: #172B2C;
+    --muted: #60676B;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    background: #eceae4;
+    color: var(--ink);
+    font-family: 'itfQomraArabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  /* ===== Control Toolbar (Hidden on Print) ===== */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0D4B4D;
+    color: #F7F4F0;
+    padding: 12px 18px;
+    border-bottom: 2px solid var(--aramos-2);
+    box-shadow: 0 3px 14px rgba(13, 75, 77, 0.22);
+  }
+  .toolbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .brand img.tb-logo {
+    height: 24px;
+    width: auto;
+    filter: brightness(0) invert(1) opacity(0.92);
+  }
+  .brand span.ar {
+    font-size: 19px;
+    color: var(--aramos-3);
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-print {
+    background: linear-gradient(135deg, var(--aramos-2), var(--aramos-1));
+    color: #fff;
+  }
+  .btn-csv {
+    background: #175d5f;
+    color: #F7F4F0;
+    border: 1px solid #2b7b7d;
+  }
+  .month-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pill {
+    border: 1px solid #2f7a7c;
+    background: #125658;
+    color: #F7F4F0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill:hover { background: #1a6c6f; }
+  .pill.active {
+    background: #F7F4F0;
+    color: #0D4B4D;
+    border-color: #F7F4F0;
+    font-weight: 700;
+  }
+  .pill.ramadan-pill {
+    border-color: var(--aramos-2);
+    color: #E5DCC3;
+  }
+  .pill.ramadan-pill.active {
+    background: linear-gradient(135deg, #CBBBA0, #8C7F6D);
+    color: #fff;
+    border-color: #E5DCC3;
+  }
+  .pill.all-pill {
+    border-color: var(--pineal-3);
+    color: var(--pineal-4);
+  }
+  .pill.all-pill:hover { background: #126E70; }
+  .pill.clear-pill {
+    border-color: #6D807D;
+    color: #d7e2e1;
+    background: transparent;
+  }
+  .pill.clear-pill:hover { background: #1f4f50; color: #fff; }
+  .selection-count {
+    font-size: 11.8px;
+    color: var(--pineal-3);
+    font-weight: 600;
+    margin-left: 6px;
+    align-self: center;
+  }
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    font-size: 11.8px;
+    color: #dbe8e7;
+  }
+  .options-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .options-row input[type="checkbox"] {
+    accent-color: var(--pineal-2);
+    width: 14px;
+    height: 14px;
+  }
+  .options-row input[type="text"] {
+    background: #125658;
+    border: 1px solid #2f7a7c;
+    border-radius: 5px;
+    color: #fff;
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 11.8px;
+    width: 230px;
+  }
+  .options-row input[type="date"] {
+    background: #125658;
+    border: 1px solid var(--aramos-2);
+    border-radius: 5px;
+    color: #F7F4F0;
+    padding: 2px 6px;
+    font-family: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+  }
+  .options-row .btn-mini {
+    background: transparent;
+    border: 1px solid #6D807D;
+    color: #dbe8e7;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .options-row .btn-mini:hover { background: #1f4f50; color: #fff; }
+
+  /* ===== Sheets Wrapper ===== */
+  .sheets {
+    padding: 20px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* ===== Single A4 Sheet — Per-Month Theme Variables ===== */
+  .sheet {
+    --t-primary: #126E70;
+    --t-secondary: #52B5AB;
+    --t-grad-a: #0D4B4D;
+    --t-grad-b: #126E70;
+    --t-grad-c: #1E7E80;
+    --t-soft: #EFF6F5;
+    --t-border: #DCE6E5;
+    --t-accent: #CBBBA0;
+    --t-bg: #FFFFFF;
+    --t-tex-opacity: 0.045;
+    --t-tex-url: url('./syria-vi/texture1.svg');
+
+    width: 210mm;
+    height: 297mm;
+    background-color: var(--t-bg);
+    border-radius: 4px;
+    border-top: 4.5px solid var(--t-primary);
+    border-bottom: 3.5px solid var(--t-accent);
+    box-shadow: 0 8px 28px rgba(23, 43, 44, 0.12);
+    padding: 7.5mm 9.5mm 6.5mm;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Official momc.gov.sy SVG background texture layer */
+  .sheet-texture {
+    position: absolute;
+    inset: 0;
+    background-image: var(--t-tex-url);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: var(--t-tex-opacity);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .sheet > div, .sheet > footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Subtle emblem watermark on special months (Ramadan / Eid / Hajj) */
+  .sheet-emblem-wm {
+    position: absolute;
+    width: 118mm;
+    height: auto;
+    left: 50%;
+    top: 53%;
+    transform: translate(-50%, -50%);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+    filter: sepia(0.25) saturate(0.8);
+  }
+
+  /* Extra framing on special months (Ramadan, Eid, Hajj) */
+  .sheet.is-special {
+    border-top-width: 5.5px;
+    border-bottom-width: 4.5px;
+    box-shadow: 0 10px 34px rgba(18, 110, 112, 0.18);
+  }
+  .sheet.is-special::before {
+    content: "";
+    position: absolute;
+    inset: 2.5mm;
+    border: 1px solid var(--t-accent);
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.72;
+  }
+  .sheet.is-special.is-ramadan-theme::after {
+    content: "";
+    position: absolute;
+    inset: 3.7mm;
+    border: 0.6px dashed rgba(140, 127, 109, 0.45);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ===== Sheet Header ===== */
+  .sheet-header {
+    position: relative;
+    border-radius: 6px;
+    padding: 9px 15px 8px;
+    margin-bottom: 5px;
+    color: #F7F4F0;
+    background: linear-gradient(125deg, var(--t-grad-a) 0%, var(--t-grad-b) 58%, var(--t-grad-c) 100%);
+    border-bottom: 2.5px solid var(--t-accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .sheet.is-special .sheet-header {
+    padding: 10.5px 16px 9.5px;
+  }
+  /* Texture inside header for rich Syria 2025 aesthetic */
+  .header-tex {
+    position: absolute;
+    inset: 0;
+    background-image: var(--t-tex-url);
+    background-size: 160%;
+    background-position: center;
+    opacity: 0.13;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+  .header-pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .header-left {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .header-emblem {
+    height: 30px;
+    width: auto;
+    filter: brightness(0) invert(1) opacity(0.92);
+    flex-shrink: 0;
+  }
+  .header-title-en {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .header-sub {
+    font-size: 10px;
+    color: #E5DCC3;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .header-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .header-bismillah {
+    font-size: 11px;
+    color: #E5DCC3;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .header-title-ar {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: #FFFFFF;
+  }
+  .header-right {
+    position: relative;
+    z-index: 2;
+    text-align: right;
+    min-width: 108px;
+  }
+  .header-hijri {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #E5DCC3;
+  }
+  .header-tz-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 3px;
+  }
+  .header-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    background: rgba(247, 244, 240, 0.16);
+    border: 0.5px solid rgba(229, 220, 195, 0.45);
+    padding: 1px 6px;
+    border-radius: 99px;
+  }
+
+  /* Red three-star Syria divider */
+  .syria-rule {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -1px 0 5px;
+  }
+  .syria-rule .rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--t-accent), transparent);
+  }
+  .syria-rule .rule-stars {
+    display: inline-flex;
+    align-items: center;
+    color: var(--star-red);
+    line-height: 1;
+  }
+
+  /* Special Occasion Ribbons */
+  .occasion-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 5px;
+    padding: 2.5px 10px;
+    margin-bottom: 5px;
+    font-size: 9.8px;
+    font-weight: 600;
+  }
+  .ramadan-ribbon {
+    background: linear-gradient(90deg, #F7F4F0, #EAE1CC, #F7F4F0);
+    border: 1px solid #CBBBA0;
+    color: #5C4E38;
+  }
+  .ramadan-ribbon .ar-greet {
+    font-size: 12px;
+    font-weight: 700;
+    color: #126E70;
+  }
+  .hajj-ribbon {
+    background: linear-gradient(90deg, #EFF6F5, #DCEEEB, #F7F4F0, #DCEEEB, #EFF6F5);
+    border: 1px solid #52B5AB;
+    color: #0D4B4D;
+  }
+  .hajj-ribbon .ar-greet {
+    font-size: 12px;
+    font-weight: 700;
+    color: #126E70;
+  }
+  .eid-ribbon {
+    background: linear-gradient(90deg, #EBF7F5, #D9FFFA, #F7F4F0, #D9FFFA, #EBF7F5);
+    border: 1px solid #52B5AB;
+    color: #0D4B4D;
+  }
+  .eid-ribbon .ar-greet {
+    font-size: 12px;
+    font-weight: 700;
+    color: #126E70;
+  }
+  .month-subtitle-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--t-primary);
+    background: var(--t-soft);
+    border: 0.75px solid var(--t-border);
+    border-radius: 4px;
+    padding: 1.5px 8px;
+    margin-bottom: 4.5px;
+    opacity: 0.92;
+  }
+
+  /* ===== Table ===== */
+  table.timetable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 10.4px;
+    background: rgba(255, 255, 255, 0.88);
+  }
+  table.timetable th,
+  table.timetable td {
+    border: 1px solid var(--t-border);
+    text-align: center;
+    padding: 2.2px 3px;
+    vertical-align: middle;
+    line-height: 1.08;
+  }
+  table.timetable thead th {
+    background: var(--t-primary);
+    color: #F7F4F0;
+    font-weight: 700;
+    padding: 4.2px 3px;
+    border-color: var(--t-grad-a);
+  }
+  table.timetable thead th.th-suhoor {
+    background: #126E70 !important;
+    border-bottom: 2.5px solid #9EE5DC;
+  }
+  table.timetable thead th.th-iftar {
+    background: #8C7F6D !important;
+    border-bottom: 2.5px solid #E5DCC3;
+  }
+  .th-ar {
+    display: block;
+    font-size: 11.8px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .th-en {
+    display: block;
+    font-size: 8.6px;
+    font-weight: 400;
+    color: #E5DCC3;
+    margin-top: 1px;
+  }
+
+  col.c-date  { width: 13.5%; }
+  col.c-day   { width: 8.5%; }
+  col.c-notes { width: 17.5%; }
+  col.c-time  { width: 10.08%; }
+
+  td.col-date {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .hijri-sub {
+    display: block;
+    font-size: 7.2px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0;
+    line-height: 1;
+  }
+  td.col-day {
+    background: var(--t-soft);
+    font-weight: 700;
+    color: var(--t-primary);
+    font-size: 10px;
+  }
+  td.col-maghrib {
+    background: #F7F4F0;
+    font-weight: 700;
+  }
+  td.col-fajr, td.col-dhuhr, td.col-asr, td.col-maghrib, td.col-isha, td.col-sun {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  td.col-sun { color: #60676B; font-weight: 400; }
+  td.col-notes {
+    font-size: 8.6px;
+    color: #334155;
+    padding: 1.8px 3px;
+    line-height: 1.1;
+  }
+  tbody tr:nth-child(even) td:not(.col-day):not(.col-maghrib) {
+    background: rgba(247, 244, 240, 0.42);
+  }
+
+  /* Friday shading */
+  tr.is-friday td {
+    background: rgba(217, 255, 250, 0.42) !important;
+  }
+  tr.is-friday td.col-day {
+    background: #D9F2EE !important;
+    color: #0D4B4D;
+    font-weight: 700;
+  }
+  tr.is-friday td.col-maghrib {
+    background: #E7F3F1 !important;
+  }
+
+  /* Ramadan shading */
+  .decor-on tr.is-ramadan td {
+    background: #F7F4F0 !important;
+    border-color: #DFD5BE;
+  }
+  .decor-on tr.is-ramadan td.col-day {
+    background: #ECE4D0 !important;
+    color: #5C4E38;
+  }
+  .decor-on tr.is-ramadan td.col-fajr {
+    background: #E9F4F2 !important;
+    color: #0D4B4D;
+    font-weight: 700;
+  }
+  .decor-on tr.is-ramadan td.col-maghrib {
+    background: #EFE7D5 !important;
+    color: #5C4828;
+    font-weight: 700;
+  }
+
+  /* Last 10 Nights of Ramadan */
+  .decor-on tr.is-last10 td {
+    background: #EAE0C7 !important;
+    border-color: #CBBBA0;
+  }
+  .decor-on tr.is-last10 td.col-day {
+    background: #DFD0B0 !important;
+    color: #463A26;
+    font-weight: 700;
+  }
+  .decor-on tr.is-last10 td.col-fajr { background: #DDEDE9 !important; }
+  .decor-on tr.is-last10 td.col-maghrib { background: #E4D6B8 !important; }
+  .decor-on tr.is-odd-night td.col-date {
+    border-left: 3.5px solid #8C7F6D;
+  }
+
+  /* Eid, Dhul Hijjah, Arafah, Tashriq, Other Occasions */
+  tr.is-eid td {
+    background: linear-gradient(90deg, #D9F2EE, #F5EFE0, #D9F2EE) !important;
+    border-top: 1.5px solid #126E70 !important;
+    border-bottom: 1.5px solid #126E70 !important;
+    font-weight: 700;
+  }
+  tr.is-eid td.col-day { background: #B8E5DE !important; color: #0D4B4D; }
+  tr.is-tashriq td { background: #EFF7F6 !important; border-color: #B8DFD9; }
+  tr.is-dhulhijjah td { background: #F2F8F7 !important; border-color: #C7E3DF; }
+  tr.is-arafah td {
+    background: #F5EFE0 !important;
+    border-top: 1.5px solid #8C7F6D !important;
+    border-bottom: 1.5px solid #8C7F6D !important;
+    font-weight: 700;
+  }
+  tr.is-occasion td { background: #F3F6F8 !important; border-color: #D2DCE3; }
+  tr.is-occasion td.col-day { background: #E7EFF2 !important; color: #495760; }
+  tr.is-ashura td { background: #F7EFF3 !important; border-color: #DBC8D4; }
+  tr.is-ashura td.col-day { background: #EDDEE7 !important; color: #421A2A; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 0.5px 5px;
+    border-radius: 99px;
+    font-size: 7.6px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .badge-ramadan { background: #8C7F6D; color: #fff; }
+  .badge-last10  { background: #5C4E38; color: #F7F4F0; }
+  .badge-eid     { background: linear-gradient(135deg, #126E70, #295B56); color: #F7F4F0; }
+  .badge-tashriq { background: #D9F2EE; color: #126E70; border: 0.75px solid #9EE5DC; }
+  .badge-jummah  { background: #D9F2EE; color: #0D4B4D; border: 0.75px solid #9EE5DC; }
+  .badge-dst     { background: #E7EFF2; color: #495760; }
+  .badge-arafah  { background: #8C7F6D; color: #fff; }
+  .badge-occasion{ background: #495760; color: #F7F4F0; }
+  .badge-newyear { background: linear-gradient(135deg, #421A2A, #705163); color: #F7F4F0; }
+  .badge-ashura  { background: #705163; color: #F7F4F0; }
+  .badge-dh      { background: #295B56; color: #F7F4F0; }
+
+  .summer-note {
+    margin-top: 4px;
+    background: #F7F4F0;
+    border: 1px solid #CBBBA0;
+    color: #5C4E38;
+    border-radius: 4px;
+    padding: 2.5px 8px;
+    font-size: 8.6px;
+    font-weight: 400;
+  }
+
+  .sheet-footer {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid var(--t-accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 8.2px;
+    color: var(--muted);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3.5px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    border: 0.75px solid #8C7F6D;
+    display: inline-block;
+  }
+
+  .sheet.is-ramadan-dedicated table.timetable td {
+    padding: 3.3px 3px;
+  }
+
+  /* ===== Print Styles (A4 Portrait — strictly 1 month per page) ===== */
+  @page {
+    size: A4 portrait;
+    margin: 6mm;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheets { padding: 0; gap: 0; display: block; }
+    .sheet {
+      width: 198mm;
+      height: 283mm;
+      max-height: 283mm;
+      border-radius: 0;
+      box-shadow: none !important;
+      padding: 5.5mm 6.5mm 4.5mm;
+      margin: 0 auto;
+      overflow: hidden;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-top">
+      <div class="brand">
+        <img class="tb-logo" src="./syria-vi/logo.svg" alt="">
+        <span class="ar">أوقات الصلاة</span>
+        <span>Aberdeen 2027 Printable Prayer Times</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-csv" id="btnCsv">⬇ Download CSV</button>
+        <button class="btn btn-print" id="btnPrint" onclick="window.print()">🖨 Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="month-pills" id="monthPills"></div>
+
+    <div class="options-row">
+      <label><input type="checkbox" id="opt24h"> 24-hour</label>
+      <label><input type="checkbox" id="optArabicDays" checked> Arabic days (اليوم)</label>
+      <label><input type="checkbox" id="optHijri" checked> Hijri date</label>
+      <label><input type="checkbox" id="optMaghrib5" checked> Maghrib +5m</label>
+      <label><input type="checkbox" id="optDhuhr4" checked> Dhuhr +4m</label>
+      <label><input type="checkbox" id="optRamadanDecor" checked> Occasion &amp; special decor</label>
+      <label>Subtitle: <input type="text" id="optSubtitle" value="Aberdeen, Scotland • أبردين، إسكتلندا"></label>
+    </div>
+
+    <div class="options-row" style="border-top:1px solid #1e6668;padding-top:7px;">
+      <strong style="color:#E5DCC3;font-size:11.2px;">🌙 Moon-sighting dates:</strong>
+      <label>Ramadan 1: <input type="date" id="optRamStart" value="2027-02-08"></label>
+      <label>Eid al-Fitr: <input type="date" id="optEidFitr" value="2027-03-09"></label>
+      <label>Eid al-Adha: <input type="date" id="optEidAdha" value="2027-05-16"></label>
+      <button class="btn-mini" id="btnResetDates">Reset dates</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheets" id="sheets"></div>
+
+<script>
+const RAW_DATA = [{"d": "2027-01-01", "w": "Friday", "h": "23 Rajab 1448", "tz": "GMT", "fajr": "06:21", "sun": "08:48", "dhuhr": "12:12", "asr": "13:23", "sunset": "15:37", "isha": "17:40"}, {"d": "2027-01-02", "w": "Saturday", "h": "24 Rajab 1448", "tz": "GMT", "fajr": "06:21", "sun": "08:47", "dhuhr": "12:12", "asr": "13:24", "sunset": "15:38", "isha": "17:41"}, {"d": "2027-01-03", "w": "Sunday", "h": "25 Rajab 1448", "tz": "GMT", "fajr": "06:20", "sun": "08:47", "dhuhr": "12:13", "asr": "13:25", "sunset": "15:39", "isha": "17:42"}, {"d": "2027-01-04", "w": "Monday", "h": "26 Rajab 1448", "tz": "GMT", "fajr": "06:20", "sun": "08:46", "dhuhr": "12:13", "asr": "13:26", "sunset": "15:41", "isha": "17:43"}, {"d": "2027-01-05", "w": "Tuesday", "h": "27 Rajab 1448", "tz": "GMT", "fajr": "06:20", "sun": "08:46", "dhuhr": "12:14", "asr": "13:27", "sunset": "15:42", "isha": "17:45"}, {"d": "2027-01-06", "w": "Wednesday", "h": "28 Rajab 1448", "tz": "GMT", "fajr": "06:20", "sun": "08:45", "dhuhr": "12:14", "asr": "13:28", "sunset": "15:44", "isha": "17:46"}, {"d": "2027-01-07", "w": "Thursday", "h": "29 Rajab 1448", "tz": "GMT", "fajr": "06:19", "sun": "08:45", "dhuhr": "12:15", "asr": "13:29", "sunset": "15:45", "isha": "17:47"}, {"d": "2027-01-08", "w": "Friday", "h": "30 Rajab 1448", "tz": "GMT", "fajr": "06:19", "sun": "08:44", "dhuhr": "12:15", "asr": "13:30", "sunset": "15:47", "isha": "17:48"}, {"d": "2027-01-09", "w": "Saturday", "h": "1 Shaʿbān 1448", "tz": "GMT", "fajr": "06:19", "sun": "08:43", "dhuhr": "12:15", "asr": "13:31", "sunset": "15:48", "isha": "17:50"}, {"d": "2027-01-10", "w": "Sunday", "h": "2 Shaʿbān 1448", "tz": "GMT", "fajr": "06:18", "sun": "08:42", "dhuhr": "12:16", "asr": "13:33", "sunset": "15:50", "isha": "17:51"}, {"d": "2027-01-11", "w": "Monday", "h": "3 Shaʿbān 1448", "tz": "GMT", "fajr": "06:18", "sun": "08:41", "dhuhr": "12:16", "asr": "13:34", "sunset": "15:52", "isha": "17:52"}, {"d": "2027-01-12", "w": "Tuesday", "h": "4 Shaʿbān 1448", "tz": "GMT", "fajr": "06:17", "sun": "08:40", "dhuhr": "12:17", "asr": "13:35", "sunset": "15:54", "isha": "17:54"}, {"d": "2027-01-13", "w": "Wednesday", "h": "5 Shaʿbān 1448", "tz": "GMT", "fajr": "06:16", "sun": "08:39", "dhuhr": "12:17", "asr": "13:37", "sunset": "15:56", "isha": "17:55"}, {"d": "2027-01-14", "w": "Thursday", "h": "6 Shaʿbān 1448", "tz": "GMT", "fajr": "06:16", "sun": "08:38", "dhuhr": "12:17", "asr": "13:38", "sunset": "15:57", "isha": "17:57"}, {"d": "2027-01-15", "w": "Friday", "h": "7 Shaʿbān 1448", "tz": "GMT", "fajr": "06:15", "sun": "08:37", "dhuhr": "12:18", "asr": "13:40", "sunset": "15:59", "isha": "17:58"}, {"d": "2027-01-16", "w": "Saturday", "h": "8 Shaʿbān 1448", "tz": "GMT", "fajr": "06:14", "sun": "08:36", "dhuhr": "12:18", "asr": "13:41", "sunset": "16:01", "isha": "18:00"}, {"d": "2027-01-17", "w": "Sunday", "h": "9 Shaʿbān 1448", "tz": "GMT", "fajr": "06:13", "sun": "08:34", "dhuhr": "12:18", "asr": "13:42", "sunset": "16:03", "isha": "18:01"}, {"d": "2027-01-18", "w": "Monday", "h": "10 Shaʿbān 1448", "tz": "GMT", "fajr": "06:12", "sun": "08:33", "dhuhr": "12:19", "asr": "13:44", "sunset": "16:05", "isha": "18:03"}, {"d": "2027-01-19", "w": "Tuesday", "h": "11 Shaʿbān 1448", "tz": "GMT", "fajr": "06:12", "sun": "08:31", "dhuhr": "12:19", "asr": "13:46", "sunset": "16:07", "isha": "18:05"}, {"d": "2027-01-20", "w": "Wednesday", "h": "12 Shaʿbān 1448", "tz": "GMT", "fajr": "06:11", "sun": "08:30", "dhuhr": "12:19", "asr": "13:47", "sunset": "16:10", "isha": "18:06"}, {"d": "2027-01-21", "w": "Thursday", "h": "13 Shaʿbān 1448", "tz": "GMT", "fajr": "06:09", "sun": "08:28", "dhuhr": "12:20", "asr": "13:49", "sunset": "16:12", "isha": "18:08"}, {"d": "2027-01-22", "w": "Friday", "h": "14 Shaʿbān 1448", "tz": "GMT", "fajr": "06:08", "sun": "08:27", "dhuhr": "12:20", "asr": "13:50", "sunset": "16:14", "isha": "18:10"}, {"d": "2027-01-23", "w": "Saturday", "h": "15 Shaʿbān 1448", "tz": "GMT", "fajr": "06:07", "sun": "08:25", "dhuhr": "12:20", "asr": "13:52", "sunset": "16:16", "isha": "18:11"}, {"d": "2027-01-24", "w": "Sunday", "h": "16 Shaʿbān 1448", "tz": "GMT", "fajr": "06:06", "sun": "08:24", "dhuhr": "12:20", "asr": "13:54", "sunset": "16:18", "isha": "18:13"}, {"d": "2027-01-25", "w": "Monday", "h": "17 Shaʿbān 1448", "tz": "GMT", "fajr": "06:05", "sun": "08:22", "dhuhr": "12:21", "asr": "13:55", "sunset": "16:20", "isha": "18:15"}, {"d": "2027-01-26", "w": "Tuesday", "h": "18 Shaʿbān 1448", "tz": "GMT", "fajr": "06:03", "sun": "08:20", "dhuhr": "12:21", "asr": "13:57", "sunset": "16:23", "isha": "18:17"}, {"d": "2027-01-27", "w": "Wednesday", "h": "19 Shaʿbān 1448", "tz": "GMT", "fajr": "06:02", "sun": "08:18", "dhuhr": "12:21", "asr": "13:59", "sunset": "16:25", "isha": "18:18"}, {"d": "2027-01-28", "w": "Thursday", "h": "20 Shaʿbān 1448", "tz": "GMT", "fajr": "06:01", "sun": "08:17", "dhuhr": "12:21", "asr": "14:00", "sunset": "16:27", "isha": "18:20"}, {"d": "2027-01-29", "w": "Friday", "h": "21 Shaʿbān 1448", "tz": "GMT", "fajr": "05:59", "sun": "08:15", "dhuhr": "12:21", "asr": "14:02", "sunset": "16:29", "isha": "18:22"}, {"d": "2027-01-30", "w": "Saturday", "h": "22 Shaʿbān 1448", "tz": "GMT", "fajr": "05:58", "sun": "08:13", "dhuhr": "12:22", "asr": "14:04", "sunset": "16:31", "isha": "18:24"}, {"d": "2027-01-31", "w": "Sunday", "h": "23 Shaʿbān 1448", "tz": "GMT", "fajr": "05:56", "sun": "08:11", "dhuhr": "12:22", "asr": "14:06", "sunset": "16:34", "isha": "18:26"}, {"d": "2027-02-01", "w": "Monday", "h": "24 Shaʿbān 1448", "tz": "GMT", "fajr": "05:55", "sun": "08:09", "dhuhr": "12:22", "asr": "14:07", "sunset": "16:36", "isha": "18:28"}, {"d": "2027-02-02", "w": "Tuesday", "h": "25 Shaʿbān 1448", "tz": "GMT", "fajr": "05:53", "sun": "08:07", "dhuhr": "12:22", "asr": "14:09", "sunset": "16:38", "isha": "18:30"}, {"d": "2027-02-03", "w": "Wednesday", "h": "26 Shaʿbān 1448", "tz": "GMT", "fajr": "05:52", "sun": "08:05", "dhuhr": "12:22", "asr": "14:11", "sunset": "16:41", "isha": "18:32"}, {"d": "2027-02-04", "w": "Thursday", "h": "27 Shaʿbān 1448", "tz": "GMT", "fajr": "05:50", "sun": "08:03", "dhuhr": "12:22", "asr": "14:13", "sunset": "16:43", "isha": "18:33"}, {"d": "2027-02-05", "w": "Friday", "h": "28 Shaʿbān 1448", "tz": "GMT", "fajr": "05:48", "sun": "08:01", "dhuhr": "12:22", "asr": "14:15", "sunset": "16:45", "isha": "18:35"}, {"d": "2027-02-06", "w": "Saturday", "h": "29 Shaʿbān 1448", "tz": "GMT", "fajr": "05:46", "sun": "07:58", "dhuhr": "12:22", "asr": "14:16", "sunset": "16:48", "isha": "18:37"}, {"d": "2027-02-07", "w": "Sunday", "h": "30 Shaʿbān 1448", "tz": "GMT", "fajr": "05:44", "sun": "07:56", "dhuhr": "12:22", "asr": "14:18", "sunset": "16:50", "isha": "18:39"}, {"d": "2027-02-08", "w": "Monday", "h": "1 Ramaḍān 1448", "tz": "GMT", "fajr": "05:43", "sun": "07:54", "dhuhr": "12:23", "asr": "14:20", "sunset": "16:52", "isha": "18:41"}, {"d": "2027-02-09", "w": "Tuesday", "h": "2 Ramaḍān 1448", "tz": "GMT", "fajr": "05:41", "sun": "07:52", "dhuhr": "12:23", "asr": "14:22", "sunset": "16:54", "isha": "18:43"}, {"d": "2027-02-10", "w": "Wednesday", "h": "3 Ramaḍān 1448", "tz": "GMT", "fajr": "05:39", "sun": "07:49", "dhuhr": "12:23", "asr": "14:23", "sunset": "16:57", "isha": "18:45"}, {"d": "2027-02-11", "w": "Thursday", "h": "4 Ramaḍān 1448", "tz": "GMT", "fajr": "05:37", "sun": "07:47", "dhuhr": "12:23", "asr": "14:25", "sunset": "16:59", "isha": "18:47"}, {"d": "2027-02-12", "w": "Friday", "h": "5 Ramaḍān 1448", "tz": "GMT", "fajr": "05:35", "sun": "07:45", "dhuhr": "12:23", "asr": "14:27", "sunset": "17:01", "isha": "18:49"}, {"d": "2027-02-13", "w": "Saturday", "h": "6 Ramaḍān 1448", "tz": "GMT", "fajr": "05:33", "sun": "07:43", "dhuhr": "12:23", "asr": "14:29", "sunset": "17:04", "isha": "18:51"}, {"d": "2027-02-14", "w": "Sunday", "h": "7 Ramaḍān 1448", "tz": "GMT", "fajr": "05:31", "sun": "07:40", "dhuhr": "12:23", "asr": "14:31", "sunset": "17:06", "isha": "18:53"}, {"d": "2027-02-15", "w": "Monday", "h": "8 Ramaḍān 1448", "tz": "GMT", "fajr": "05:28", "sun": "07:38", "dhuhr": "12:22", "asr": "14:32", "sunset": "17:08", "isha": "18:55"}, {"d": "2027-02-16", "w": "Tuesday", "h": "9 Ramaḍān 1448", "tz": "GMT", "fajr": "05:26", "sun": "07:35", "dhuhr": "12:22", "asr": "14:34", "sunset": "17:11", "isha": "18:58"}, {"d": "2027-02-17", "w": "Wednesday", "h": "10 Ramaḍān 1448", "tz": "GMT", "fajr": "05:24", "sun": "07:33", "dhuhr": "12:22", "asr": "14:36", "sunset": "17:13", "isha": "19:00"}, {"d": "2027-02-18", "w": "Thursday", "h": "11 Ramaḍān 1448", "tz": "GMT", "fajr": "05:22", "sun": "07:31", "dhuhr": "12:22", "asr": "14:38", "sunset": "17:15", "isha": "19:02"}, {"d": "2027-02-19", "w": "Friday", "h": "12 Ramaḍān 1448", "tz": "GMT", "fajr": "05:20", "sun": "07:28", "dhuhr": "12:22", "asr": "14:39", "sunset": "17:18", "isha": "19:04"}, {"d": "2027-02-20", "w": "Saturday", "h": "13 Ramaḍān 1448", "tz": "GMT", "fajr": "05:17", "sun": "07:26", "dhuhr": "12:22", "asr": "14:41", "sunset": "17:20", "isha": "19:06"}, {"d": "2027-02-21", "w": "Sunday", "h": "14 Ramaḍān 1448", "tz": "GMT", "fajr": "05:15", "sun": "07:23", "dhuhr": "12:22", "asr": "14:43", "sunset": "17:22", "isha": "19:08"}, {"d": "2027-02-22", "w": "Monday", "h": "15 Ramaḍān 1448", "tz": "GMT", "fajr": "05:13", "sun": "07:21", "dhuhr": "12:22", "asr": "14:44", "sunset": "17:24", "isha": "19:10"}, {"d": "2027-02-23", "w": "Tuesday", "h": "16 Ramaḍān 1448", "tz": "GMT", "fajr": "05:10", "sun": "07:18", "dhuhr": "12:22", "asr": "14:46", "sunset": "17:27", "isha": "19:12"}, {"d": "2027-02-24", "w": "Wednesday", "h": "17 Ramaḍān 1448", "tz": "GMT", "fajr": "05:08", "sun": "07:15", "dhuhr": "12:22", "asr": "14:48", "sunset": "17:29", "isha": "19:14"}, {"d": "2027-02-25", "w": "Thursday", "h": "18 Ramaḍān 1448", "tz": "GMT", "fajr": "05:05", "sun": "07:13", "dhuhr": "12:21", "asr": "14:49", "sunset": "17:31", "isha": "19:17"}, {"d": "2027-02-26", "w": "Friday", "h": "19 Ramaḍān 1448", "tz": "GMT", "fajr": "05:03", "sun": "07:10", "dhuhr": "12:21", "asr": "14:51", "sunset": "17:33", "isha": "19:19"}, {"d": "2027-02-27", "w": "Saturday", "h": "20 Ramaḍān 1448", "tz": "GMT", "fajr": "05:00", "sun": "07:08", "dhuhr": "12:21", "asr": "14:53", "sunset": "17:36", "isha": "19:21"}, {"d": "2027-02-28", "w": "Sunday", "h": "21 Ramaḍān 1448", "tz": "GMT", "fajr": "04:58", "sun": "07:05", "dhuhr": "12:21", "asr": "14:54", "sunset": "17:38", "isha": "19:23"}, {"d": "2027-03-01", "w": "Monday", "h": "22 Ramaḍān 1448", "tz": "GMT", "fajr": "04:55", "sun": "07:03", "dhuhr": "12:21", "asr": "14:56", "sunset": "17:40", "isha": "19:25"}, {"d": "2027-03-02", "w": "Tuesday", "h": "23 Ramaḍān 1448", "tz": "GMT", "fajr": "04:52", "sun": "07:00", "dhuhr": "12:21", "asr": "14:58", "sunset": "17:42", "isha": "19:28"}, {"d": "2027-03-03", "w": "Wednesday", "h": "24 Ramaḍān 1448", "tz": "GMT", "fajr": "04:50", "sun": "06:57", "dhuhr": "12:20", "asr": "14:59", "sunset": "17:45", "isha": "19:30"}, {"d": "2027-03-04", "w": "Thursday", "h": "25 Ramaḍān 1448", "tz": "GMT", "fajr": "04:47", "sun": "06:55", "dhuhr": "12:20", "asr": "15:01", "sunset": "17:47", "isha": "19:32"}, {"d": "2027-03-05", "w": "Friday", "h": "26 Ramaḍān 1448", "tz": "GMT", "fajr": "04:44", "sun": "06:52", "dhuhr": "12:20", "asr": "15:02", "sunset": "17:49", "isha": "19:34"}, {"d": "2027-03-06", "w": "Saturday", "h": "27 Ramaḍān 1448", "tz": "GMT", "fajr": "04:41", "sun": "06:49", "dhuhr": "12:20", "asr": "15:04", "sunset": "17:51", "isha": "19:36"}, {"d": "2027-03-07", "w": "Sunday", "h": "28 Ramaḍān 1448", "tz": "GMT", "fajr": "04:38", "sun": "06:47", "dhuhr": "12:19", "asr": "15:06", "sunset": "17:53", "isha": "19:39"}, {"d": "2027-03-08", "w": "Monday", "h": "29 Ramaḍān 1448", "tz": "GMT", "fajr": "04:36", "sun": "06:44", "dhuhr": "12:19", "asr": "15:07", "sunset": "17:56", "isha": "19:41"}, {"d": "2027-03-09", "w": "Tuesday", "h": "1 Shawwāl 1448", "tz": "GMT", "fajr": "04:33", "sun": "06:41", "dhuhr": "12:19", "asr": "15:09", "sunset": "17:58", "isha": "19:43"}, {"d": "2027-03-10", "w": "Wednesday", "h": "2 Shawwāl 1448", "tz": "GMT", "fajr": "04:30", "sun": "06:39", "dhuhr": "12:19", "asr": "15:10", "sunset": "18:00", "isha": "19:46"}, {"d": "2027-03-11", "w": "Thursday", "h": "3 Shawwāl 1448", "tz": "GMT", "fajr": "04:27", "sun": "06:36", "dhuhr": "12:18", "asr": "15:12", "sunset": "18:02", "isha": "19:48"}, {"d": "2027-03-12", "w": "Friday", "h": "4 Shawwāl 1448", "tz": "GMT", "fajr": "04:24", "sun": "06:33", "dhuhr": "12:18", "asr": "15:13", "sunset": "18:04", "isha": "19:50"}, {"d": "2027-03-13", "w": "Saturday", "h": "5 Shawwāl 1448", "tz": "GMT", "fajr": "04:21", "sun": "06:30", "dhuhr": "12:18", "asr": "15:15", "sunset": "18:07", "isha": "19:53"}, {"d": "2027-03-14", "w": "Sunday", "h": "6 Shawwāl 1448", "tz": "GMT", "fajr": "04:18", "sun": "06:28", "dhuhr": "12:18", "asr": "15:16", "sunset": "18:09", "isha": "19:54"}, {"d": "2027-03-15", "w": "Monday", "h": "7 Shawwāl 1448", "tz": "GMT", "fajr": "04:15", "sun": "06:25", "dhuhr": "12:17", "asr": "15:18", "sunset": "18:11", "isha": "19:56"}, {"d": "2027-03-16", "w": "Tuesday", "h": "8 Shawwāl 1448", "tz": "GMT", "fajr": "04:12", "sun": "06:22", "dhuhr": "12:17", "asr": "15:19", "sunset": "18:13", "isha": "19:57"}, {"d": "2027-03-17", "w": "Wednesday", "h": "9 Shawwāl 1448", "tz": "GMT", "fajr": "04:09", "sun": "06:20", "dhuhr": "12:17", "asr": "15:20", "sunset": "18:15", "isha": "19:59"}, {"d": "2027-03-18", "w": "Thursday", "h": "10 Shawwāl 1448", "tz": "GMT", "fajr": "04:05", "sun": "06:17", "dhuhr": "12:16", "asr": "15:22", "sunset": "18:17", "isha": "20:00"}, {"d": "2027-03-19", "w": "Friday", "h": "11 Shawwāl 1448", "tz": "GMT", "fajr": "04:02", "sun": "06:14", "dhuhr": "12:16", "asr": "15:23", "sunset": "18:20", "isha": "20:02"}, {"d": "2027-03-20", "w": "Saturday", "h": "12 Shawwāl 1448", "tz": "GMT", "fajr": "03:59", "sun": "06:11", "dhuhr": "12:16", "asr": "15:25", "sunset": "18:22", "isha": "20:03"}, {"d": "2027-03-21", "w": "Sunday", "h": "13 Shawwāl 1448", "tz": "GMT", "fajr": "03:56", "sun": "06:09", "dhuhr": "12:16", "asr": "15:26", "sunset": "18:24", "isha": "20:05"}, {"d": "2027-03-22", "w": "Monday", "h": "14 Shawwāl 1448", "tz": "GMT", "fajr": "03:52", "sun": "06:06", "dhuhr": "12:15", "asr": "15:27", "sunset": "18:26", "isha": "20:06"}, {"d": "2027-03-23", "w": "Tuesday", "h": "15 Shawwāl 1448", "tz": "GMT", "fajr": "03:49", "sun": "06:03", "dhuhr": "12:15", "asr": "15:29", "sunset": "18:28", "isha": "20:07"}, {"d": "2027-03-24", "w": "Wednesday", "h": "16 Shawwāl 1448", "tz": "GMT", "fajr": "03:46", "sun": "06:00", "dhuhr": "12:15", "asr": "15:30", "sunset": "18:30", "isha": "20:09"}, {"d": "2027-03-25", "w": "Thursday", "h": "17 Shawwāl 1448", "tz": "GMT", "fajr": "03:42", "sun": "05:58", "dhuhr": "12:14", "asr": "15:31", "sunset": "18:32", "isha": "20:10"}, {"d": "2027-03-26", "w": "Friday", "h": "18 Shawwāl 1448", "tz": "GMT", "fajr": "03:39", "sun": "05:55", "dhuhr": "12:14", "asr": "15:33", "sunset": "18:35", "isha": "20:12"}, {"d": "2027-03-27", "w": "Saturday", "h": "19 Shawwāl 1448", "tz": "GMT", "fajr": "03:35", "sun": "05:52", "dhuhr": "12:14", "asr": "15:34", "sunset": "18:37", "isha": "20:13"}, {"d": "2027-03-28", "w": "Sunday", "h": "20 Shawwāl 1448", "tz": "BST", "fajr": "04:32", "sun": "06:49", "dhuhr": "13:14", "asr": "16:35", "sunset": "19:39", "isha": "21:15"}, {"d": "2027-03-29", "w": "Monday", "h": "21 Shawwāl 1448", "tz": "BST", "fajr": "04:28", "sun": "06:47", "dhuhr": "13:13", "asr": "16:36", "sunset": "19:41", "isha": "21:16"}, {"d": "2027-03-30", "w": "Tuesday", "h": "22 Shawwāl 1448", "tz": "BST", "fajr": "04:25", "sun": "06:44", "dhuhr": "13:13", "asr": "16:38", "sunset": "19:43", "isha": "21:18"}, {"d": "2027-03-31", "w": "Wednesday", "h": "23 Shawwāl 1448", "tz": "BST", "fajr": "04:21", "sun": "06:41", "dhuhr": "13:13", "asr": "16:39", "sunset": "19:45", "isha": "21:19"}, {"d": "2027-04-01", "w": "Thursday", "h": "24 Shawwāl 1448", "tz": "BST", "fajr": "04:17", "sun": "06:38", "dhuhr": "13:12", "asr": "16:40", "sunset": "19:47", "isha": "21:20"}, {"d": "2027-04-02", "w": "Friday", "h": "25 Shawwāl 1448", "tz": "BST", "fajr": "04:14", "sun": "06:36", "dhuhr": "13:12", "asr": "16:41", "sunset": "19:50", "isha": "21:22"}, {"d": "2027-04-03", "w": "Saturday", "h": "26 Shawwāl 1448", "tz": "BST", "fajr": "04:10", "sun": "06:33", "dhuhr": "13:12", "asr": "16:43", "sunset": "19:52", "isha": "21:23"}, {"d": "2027-04-04", "w": "Sunday", "h": "27 Shawwāl 1448", "tz": "BST", "fajr": "04:06", "sun": "06:30", "dhuhr": "13:11", "asr": "16:44", "sunset": "19:54", "isha": "21:25"}, {"d": "2027-04-05", "w": "Monday", "h": "28 Shawwāl 1448", "tz": "BST", "fajr": "04:02", "sun": "06:27", "dhuhr": "13:11", "asr": "16:45", "sunset": "19:56", "isha": "21:26"}, {"d": "2027-04-06", "w": "Tuesday", "h": "29 Shawwāl 1448", "tz": "BST", "fajr": "03:58", "sun": "06:25", "dhuhr": "13:11", "asr": "16:46", "sunset": "19:58", "isha": "21:28"}, {"d": "2027-04-07", "w": "Wednesday", "h": "30 Shawwāl 1448", "tz": "BST", "fajr": "03:54", "sun": "06:22", "dhuhr": "13:11", "asr": "16:47", "sunset": "20:00", "isha": "21:29"}, {"d": "2027-04-08", "w": "Thursday", "h": "1 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:50", "sun": "06:19", "dhuhr": "13:10", "asr": "16:49", "sunset": "20:02", "isha": "21:31"}, {"d": "2027-04-09", "w": "Friday", "h": "2 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:46", "sun": "06:17", "dhuhr": "13:10", "asr": "16:50", "sunset": "20:05", "isha": "21:32"}, {"d": "2027-04-10", "w": "Saturday", "h": "3 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:41", "sun": "06:14", "dhuhr": "13:10", "asr": "16:51", "sunset": "20:07", "isha": "21:33"}, {"d": "2027-04-11", "w": "Sunday", "h": "4 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:37", "sun": "06:11", "dhuhr": "13:09", "asr": "16:52", "sunset": "20:09", "isha": "21:35"}, {"d": "2027-04-12", "w": "Monday", "h": "5 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:33", "sun": "06:09", "dhuhr": "13:09", "asr": "16:53", "sunset": "20:11", "isha": "21:36"}, {"d": "2027-04-13", "w": "Tuesday", "h": "6 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:28", "sun": "06:06", "dhuhr": "13:09", "asr": "16:54", "sunset": "20:13", "isha": "21:38"}, {"d": "2027-04-14", "w": "Wednesday", "h": "7 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:24", "sun": "06:03", "dhuhr": "13:09", "asr": "16:55", "sunset": "20:15", "isha": "21:39"}, {"d": "2027-04-15", "w": "Thursday", "h": "8 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:19", "sun": "06:01", "dhuhr": "13:08", "asr": "16:56", "sunset": "20:17", "isha": "21:41"}, {"d": "2027-04-16", "w": "Friday", "h": "9 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:14", "sun": "05:58", "dhuhr": "13:08", "asr": "16:57", "sunset": "20:20", "isha": "21:42"}, {"d": "2027-04-17", "w": "Saturday", "h": "10 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:09", "sun": "05:55", "dhuhr": "13:08", "asr": "16:58", "sunset": "20:22", "isha": "21:44"}, {"d": "2027-04-18", "w": "Sunday", "h": "11 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:04", "sun": "05:53", "dhuhr": "13:08", "asr": "17:00", "sunset": "20:24", "isha": "21:45"}, {"d": "2027-04-19", "w": "Monday", "h": "12 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:01", "sun": "05:50", "dhuhr": "13:08", "asr": "17:01", "sunset": "20:26", "isha": "21:47"}, {"d": "2027-04-20", "w": "Tuesday", "h": "13 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "03:00", "sun": "05:48", "dhuhr": "13:07", "asr": "17:02", "sunset": "20:28", "isha": "21:48"}, {"d": "2027-04-21", "w": "Wednesday", "h": "14 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:59", "sun": "05:45", "dhuhr": "13:07", "asr": "17:03", "sunset": "20:30", "isha": "21:50"}, {"d": "2027-04-22", "w": "Thursday", "h": "15 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:58", "sun": "05:43", "dhuhr": "13:07", "asr": "17:04", "sunset": "20:33", "isha": "21:51"}, {"d": "2027-04-23", "w": "Friday", "h": "16 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:56", "sun": "05:40", "dhuhr": "13:07", "asr": "17:05", "sunset": "20:35", "isha": "21:53"}, {"d": "2027-04-24", "w": "Saturday", "h": "17 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:55", "sun": "05:37", "dhuhr": "13:07", "asr": "17:06", "sunset": "20:37", "isha": "21:54"}, {"d": "2027-04-25", "w": "Sunday", "h": "18 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:54", "sun": "05:35", "dhuhr": "13:06", "asr": "17:07", "sunset": "20:39", "isha": "21:56"}, {"d": "2027-04-26", "w": "Monday", "h": "19 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:53", "sun": "05:32", "dhuhr": "13:06", "asr": "17:08", "sunset": "20:41", "isha": "21:57"}, {"d": "2027-04-27", "w": "Tuesday", "h": "20 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:52", "sun": "05:30", "dhuhr": "13:06", "asr": "17:09", "sunset": "20:43", "isha": "21:59"}, {"d": "2027-04-28", "w": "Wednesday", "h": "21 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:51", "sun": "05:28", "dhuhr": "13:06", "asr": "17:10", "sunset": "20:45", "isha": "22:00"}, {"d": "2027-04-29", "w": "Thursday", "h": "22 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:50", "sun": "05:25", "dhuhr": "13:06", "asr": "17:11", "sunset": "20:48", "isha": "22:02"}, {"d": "2027-04-30", "w": "Friday", "h": "23 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:49", "sun": "05:23", "dhuhr": "13:06", "asr": "17:11", "sunset": "20:50", "isha": "22:03"}, {"d": "2027-05-01", "w": "Saturday", "h": "24 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:48", "sun": "05:20", "dhuhr": "13:06", "asr": "17:12", "sunset": "20:52", "isha": "22:05"}, {"d": "2027-05-02", "w": "Sunday", "h": "25 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:47", "sun": "05:18", "dhuhr": "13:05", "asr": "17:13", "sunset": "20:54", "isha": "22:06"}, {"d": "2027-05-03", "w": "Monday", "h": "26 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:46", "sun": "05:16", "dhuhr": "13:05", "asr": "17:14", "sunset": "20:56", "isha": "22:07"}, {"d": "2027-05-04", "w": "Tuesday", "h": "27 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:45", "sun": "05:13", "dhuhr": "13:05", "asr": "17:15", "sunset": "20:58", "isha": "22:09"}, {"d": "2027-05-05", "w": "Wednesday", "h": "28 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:44", "sun": "05:11", "dhuhr": "13:05", "asr": "17:16", "sunset": "21:00", "isha": "22:10"}, {"d": "2027-05-06", "w": "Thursday", "h": "29 Dhū al-Qaʿdah 1448", "tz": "BST", "fajr": "02:43", "sun": "05:09", "dhuhr": "13:05", "asr": "17:17", "sunset": "21:02", "isha": "22:12"}, {"d": "2027-05-07", "w": "Friday", "h": "1 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:42", "sun": "05:06", "dhuhr": "13:05", "asr": "17:18", "sunset": "21:05", "isha": "22:13"}, {"d": "2027-05-08", "w": "Saturday", "h": "2 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:41", "sun": "05:04", "dhuhr": "13:05", "asr": "17:19", "sunset": "21:07", "isha": "22:15"}, {"d": "2027-05-09", "w": "Sunday", "h": "3 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:40", "sun": "05:02", "dhuhr": "13:05", "asr": "17:20", "sunset": "21:09", "isha": "22:16"}, {"d": "2027-05-10", "w": "Monday", "h": "4 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:39", "sun": "05:00", "dhuhr": "13:05", "asr": "17:20", "sunset": "21:11", "isha": "22:18"}, {"d": "2027-05-11", "w": "Tuesday", "h": "5 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:38", "sun": "04:58", "dhuhr": "13:05", "asr": "17:21", "sunset": "21:13", "isha": "22:19"}, {"d": "2027-05-12", "w": "Wednesday", "h": "6 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:37", "sun": "04:56", "dhuhr": "13:05", "asr": "17:22", "sunset": "21:15", "isha": "22:21"}, {"d": "2027-05-13", "w": "Thursday", "h": "7 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:37", "sun": "04:54", "dhuhr": "13:05", "asr": "17:23", "sunset": "21:17", "isha": "22:22"}, {"d": "2027-05-14", "w": "Friday", "h": "8 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:36", "sun": "04:52", "dhuhr": "13:05", "asr": "17:24", "sunset": "21:19", "isha": "22:24"}, {"d": "2027-05-15", "w": "Saturday", "h": "9 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:35", "sun": "04:50", "dhuhr": "13:05", "asr": "17:25", "sunset": "21:21", "isha": "22:25"}, {"d": "2027-05-16", "w": "Sunday", "h": "10 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:34", "sun": "04:48", "dhuhr": "13:05", "asr": "17:25", "sunset": "21:23", "isha": "22:26"}, {"d": "2027-05-17", "w": "Monday", "h": "11 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:33", "sun": "04:46", "dhuhr": "13:05", "asr": "17:26", "sunset": "21:25", "isha": "22:28"}, {"d": "2027-05-18", "w": "Tuesday", "h": "12 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:33", "sun": "04:44", "dhuhr": "13:05", "asr": "17:27", "sunset": "21:27", "isha": "22:29"}, {"d": "2027-05-19", "w": "Wednesday", "h": "13 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:32", "sun": "04:42", "dhuhr": "13:05", "asr": "17:28", "sunset": "21:29", "isha": "22:31"}, {"d": "2027-05-20", "w": "Thursday", "h": "14 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:31", "sun": "04:40", "dhuhr": "13:05", "asr": "17:28", "sunset": "21:31", "isha": "22:32"}, {"d": "2027-05-21", "w": "Friday", "h": "15 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:31", "sun": "04:38", "dhuhr": "13:05", "asr": "17:29", "sunset": "21:32", "isha": "22:33"}, {"d": "2027-05-22", "w": "Saturday", "h": "16 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:30", "sun": "04:37", "dhuhr": "13:05", "asr": "17:30", "sunset": "21:34", "isha": "22:35"}, {"d": "2027-05-23", "w": "Sunday", "h": "17 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:29", "sun": "04:35", "dhuhr": "13:05", "asr": "17:31", "sunset": "21:36", "isha": "22:36"}, {"d": "2027-05-24", "w": "Monday", "h": "18 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:29", "sun": "04:33", "dhuhr": "13:05", "asr": "17:31", "sunset": "21:38", "isha": "22:37"}, {"d": "2027-05-25", "w": "Tuesday", "h": "19 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:28", "sun": "04:32", "dhuhr": "13:05", "asr": "17:32", "sunset": "21:40", "isha": "22:38"}, {"d": "2027-05-26", "w": "Wednesday", "h": "20 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:28", "sun": "04:30", "dhuhr": "13:05", "asr": "17:33", "sunset": "21:41", "isha": "22:40"}, {"d": "2027-05-27", "w": "Thursday", "h": "21 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:27", "sun": "04:29", "dhuhr": "13:06", "asr": "17:33", "sunset": "21:43", "isha": "22:41"}, {"d": "2027-05-28", "w": "Friday", "h": "22 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:27", "sun": "04:27", "dhuhr": "13:06", "asr": "17:34", "sunset": "21:45", "isha": "22:42"}, {"d": "2027-05-29", "w": "Saturday", "h": "23 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:26", "sun": "04:26", "dhuhr": "13:06", "asr": "17:35", "sunset": "21:46", "isha": "22:43"}, {"d": "2027-05-30", "w": "Sunday", "h": "24 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:26", "sun": "04:25", "dhuhr": "13:06", "asr": "17:35", "sunset": "21:48", "isha": "22:44"}, {"d": "2027-05-31", "w": "Monday", "h": "25 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:25", "sun": "04:24", "dhuhr": "13:06", "asr": "17:36", "sunset": "21:49", "isha": "22:46"}, {"d": "2027-06-01", "w": "Tuesday", "h": "26 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:25", "sun": "04:22", "dhuhr": "13:06", "asr": "17:37", "sunset": "21:51", "isha": "22:47"}, {"d": "2027-06-02", "w": "Wednesday", "h": "27 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:24", "sun": "04:21", "dhuhr": "13:06", "asr": "17:37", "sunset": "21:52", "isha": "22:48"}, {"d": "2027-06-03", "w": "Thursday", "h": "28 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:24", "sun": "04:20", "dhuhr": "13:07", "asr": "17:38", "sunset": "21:54", "isha": "22:49"}, {"d": "2027-06-04", "w": "Friday", "h": "29 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:24", "sun": "04:19", "dhuhr": "13:07", "asr": "17:38", "sunset": "21:55", "isha": "22:50"}, {"d": "2027-06-05", "w": "Saturday", "h": "30 Dhū al-Ḥijjah 1448", "tz": "BST", "fajr": "02:24", "sun": "04:18", "dhuhr": "13:07", "asr": "17:39", "sunset": "21:56", "isha": "22:51"}, {"d": "2027-06-06", "w": "Sunday", "h": "1 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:17", "dhuhr": "13:07", "asr": "17:39", "sunset": "21:57", "isha": "22:52"}, {"d": "2027-06-07", "w": "Monday", "h": "2 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:16", "dhuhr": "13:07", "asr": "17:40", "sunset": "21:58", "isha": "22:52"}, {"d": "2027-06-08", "w": "Tuesday", "h": "3 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:16", "dhuhr": "13:07", "asr": "17:40", "sunset": "22:00", "isha": "22:53"}, {"d": "2027-06-09", "w": "Wednesday", "h": "4 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:15", "dhuhr": "13:08", "asr": "17:41", "sunset": "22:01", "isha": "22:54"}, {"d": "2027-06-10", "w": "Thursday", "h": "5 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:14", "dhuhr": "13:08", "asr": "17:41", "sunset": "22:02", "isha": "22:55"}, {"d": "2027-06-11", "w": "Friday", "h": "6 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:14", "dhuhr": "13:08", "asr": "17:42", "sunset": "22:03", "isha": "22:56"}, {"d": "2027-06-12", "w": "Saturday", "h": "7 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:13", "dhuhr": "13:08", "asr": "17:42", "sunset": "22:03", "isha": "22:56"}, {"d": "2027-06-13", "w": "Sunday", "h": "8 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:13", "dhuhr": "13:08", "asr": "17:43", "sunset": "22:04", "isha": "22:57"}, {"d": "2027-06-14", "w": "Monday", "h": "9 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:13", "dhuhr": "13:09", "asr": "17:43", "sunset": "22:05", "isha": "22:57"}, {"d": "2027-06-15", "w": "Tuesday", "h": "10 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:12", "dhuhr": "13:09", "asr": "17:43", "sunset": "22:06", "isha": "22:58"}, {"d": "2027-06-16", "w": "Wednesday", "h": "11 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:12", "dhuhr": "13:09", "asr": "17:44", "sunset": "22:06", "isha": "22:58"}, {"d": "2027-06-17", "w": "Thursday", "h": "12 Muḥarram 1449", "tz": "BST", "fajr": "02:22", "sun": "04:12", "dhuhr": "13:09", "asr": "17:44", "sunset": "22:07", "isha": "22:59"}, {"d": "2027-06-18", "w": "Friday", "h": "13 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:12", "dhuhr": "13:10", "asr": "17:44", "sunset": "22:07", "isha": "22:59"}, {"d": "2027-06-19", "w": "Saturday", "h": "14 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:12", "dhuhr": "13:10", "asr": "17:45", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-20", "w": "Sunday", "h": "15 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:12", "dhuhr": "13:10", "asr": "17:45", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-21", "w": "Monday", "h": "16 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:12", "dhuhr": "13:10", "asr": "17:45", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-22", "w": "Tuesday", "h": "17 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:12", "dhuhr": "13:10", "asr": "17:45", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-23", "w": "Wednesday", "h": "18 Muḥarram 1449", "tz": "BST", "fajr": "02:23", "sun": "04:13", "dhuhr": "13:11", "asr": "17:46", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-24", "w": "Thursday", "h": "19 Muḥarram 1449", "tz": "BST", "fajr": "02:24", "sun": "04:13", "dhuhr": "13:11", "asr": "17:46", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-25", "w": "Friday", "h": "20 Muḥarram 1449", "tz": "BST", "fajr": "02:24", "sun": "04:14", "dhuhr": "13:11", "asr": "17:46", "sunset": "22:08", "isha": "23:01"}, {"d": "2027-06-26", "w": "Saturday", "h": "21 Muḥarram 1449", "tz": "BST", "fajr": "02:24", "sun": "04:14", "dhuhr": "13:11", "asr": "17:46", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-27", "w": "Sunday", "h": "22 Muḥarram 1449", "tz": "BST", "fajr": "02:25", "sun": "04:15", "dhuhr": "13:11", "asr": "17:46", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-28", "w": "Monday", "h": "23 Muḥarram 1449", "tz": "BST", "fajr": "02:25", "sun": "04:15", "dhuhr": "13:12", "asr": "17:46", "sunset": "22:08", "isha": "23:00"}, {"d": "2027-06-29", "w": "Tuesday", "h": "24 Muḥarram 1449", "tz": "BST", "fajr": "02:25", "sun": "04:16", "dhuhr": "13:12", "asr": "17:46", "sunset": "22:07", "isha": "23:00"}, {"d": "2027-06-30", "w": "Wednesday", "h": "25 Muḥarram 1449", "tz": "BST", "fajr": "02:26", "sun": "04:17", "dhuhr": "13:12", "asr": "17:46", "sunset": "22:07", "isha": "23:00"}, {"d": "2027-07-01", "w": "Thursday", "h": "26 Muḥarram 1449", "tz": "BST", "fajr": "02:26", "sun": "04:18", "dhuhr": "13:12", "asr": "17:46", "sunset": "22:07", "isha": "23:00"}, {"d": "2027-07-02", "w": "Friday", "h": "27 Muḥarram 1449", "tz": "BST", "fajr": "02:27", "sun": "04:19", "dhuhr": "13:12", "asr": "17:46", "sunset": "22:06", "isha": "22:59"}, {"d": "2027-07-03", "w": "Saturday", "h": "28 Muḥarram 1449", "tz": "BST", "fajr": "02:27", "sun": "04:19", "dhuhr": "13:13", "asr": "17:46", "sunset": "22:05", "isha": "22:59"}, {"d": "2027-07-04", "w": "Sunday", "h": "29 Muḥarram 1449", "tz": "BST", "fajr": "02:28", "sun": "04:20", "dhuhr": "13:13", "asr": "17:46", "sunset": "22:05", "isha": "22:58"}, {"d": "2027-07-05", "w": "Monday", "h": "1 Ṣafar 1449", "tz": "BST", "fajr": "02:28", "sun": "04:22", "dhuhr": "13:13", "asr": "17:46", "sunset": "22:04", "isha": "22:58"}, {"d": "2027-07-06", "w": "Tuesday", "h": "2 Ṣafar 1449", "tz": "BST", "fajr": "02:29", "sun": "04:23", "dhuhr": "13:13", "asr": "17:46", "sunset": "22:03", "isha": "22:57"}, {"d": "2027-07-07", "w": "Wednesday", "h": "3 Ṣafar 1449", "tz": "BST", "fajr": "02:29", "sun": "04:24", "dhuhr": "13:13", "asr": "17:46", "sunset": "22:02", "isha": "22:57"}, {"d": "2027-07-08", "w": "Thursday", "h": "4 Ṣafar 1449", "tz": "BST", "fajr": "02:30", "sun": "04:25", "dhuhr": "13:13", "asr": "17:46", "sunset": "22:01", "isha": "22:56"}, {"d": "2027-07-09", "w": "Friday", "h": "5 Ṣafar 1449", "tz": "BST", "fajr": "02:31", "sun": "04:26", "dhuhr": "13:14", "asr": "17:46", "sunset": "22:00", "isha": "22:55"}, {"d": "2027-07-10", "w": "Saturday", "h": "6 Ṣafar 1449", "tz": "BST", "fajr": "02:31", "sun": "04:28", "dhuhr": "13:14", "asr": "17:45", "sunset": "21:59", "isha": "22:55"}, {"d": "2027-07-11", "w": "Sunday", "h": "7 Ṣafar 1449", "tz": "BST", "fajr": "02:32", "sun": "04:29", "dhuhr": "13:14", "asr": "17:45", "sunset": "21:58", "isha": "22:54"}, {"d": "2027-07-12", "w": "Monday", "h": "8 Ṣafar 1449", "tz": "BST", "fajr": "02:32", "sun": "04:31", "dhuhr": "13:14", "asr": "17:45", "sunset": "21:57", "isha": "22:53"}, {"d": "2027-07-13", "w": "Tuesday", "h": "9 Ṣafar 1449", "tz": "BST", "fajr": "02:33", "sun": "04:32", "dhuhr": "13:14", "asr": "17:44", "sunset": "21:56", "isha": "22:52"}, {"d": "2027-07-14", "w": "Wednesday", "h": "10 Ṣafar 1449", "tz": "BST", "fajr": "02:34", "sun": "04:34", "dhuhr": "13:14", "asr": "17:44", "sunset": "21:54", "isha": "22:51"}, {"d": "2027-07-15", "w": "Thursday", "h": "11 Ṣafar 1449", "tz": "BST", "fajr": "02:34", "sun": "04:35", "dhuhr": "13:14", "asr": "17:44", "sunset": "21:53", "isha": "22:50"}, {"d": "2027-07-16", "w": "Friday", "h": "12 Ṣafar 1449", "tz": "BST", "fajr": "02:35", "sun": "04:37", "dhuhr": "13:14", "asr": "17:43", "sunset": "21:52", "isha": "22:49"}, {"d": "2027-07-17", "w": "Saturday", "h": "13 Ṣafar 1449", "tz": "BST", "fajr": "02:36", "sun": "04:38", "dhuhr": "13:15", "asr": "17:43", "sunset": "21:50", "isha": "22:48"}, {"d": "2027-07-18", "w": "Sunday", "h": "14 Ṣafar 1449", "tz": "BST", "fajr": "02:37", "sun": "04:40", "dhuhr": "13:15", "asr": "17:42", "sunset": "21:49", "isha": "22:47"}, {"d": "2027-07-19", "w": "Monday", "h": "15 Ṣafar 1449", "tz": "BST", "fajr": "02:37", "sun": "04:42", "dhuhr": "13:15", "asr": "17:42", "sunset": "21:47", "isha": "22:46"}, {"d": "2027-07-20", "w": "Tuesday", "h": "16 Ṣafar 1449", "tz": "BST", "fajr": "02:38", "sun": "04:43", "dhuhr": "13:15", "asr": "17:41", "sunset": "21:45", "isha": "22:45"}, {"d": "2027-07-21", "w": "Wednesday", "h": "17 Ṣafar 1449", "tz": "BST", "fajr": "02:39", "sun": "04:45", "dhuhr": "13:15", "asr": "17:41", "sunset": "21:44", "isha": "22:44"}, {"d": "2027-07-22", "w": "Thursday", "h": "18 Ṣafar 1449", "tz": "BST", "fajr": "02:39", "sun": "04:47", "dhuhr": "13:15", "asr": "17:40", "sunset": "21:42", "isha": "22:43"}, {"d": "2027-07-23", "w": "Friday", "h": "19 Ṣafar 1449", "tz": "BST", "fajr": "02:40", "sun": "04:49", "dhuhr": "13:15", "asr": "17:40", "sunset": "21:40", "isha": "22:41"}, {"d": "2027-07-24", "w": "Saturday", "h": "20 Ṣafar 1449", "tz": "BST", "fajr": "02:41", "sun": "04:51", "dhuhr": "13:15", "asr": "17:39", "sunset": "21:38", "isha": "22:40"}, {"d": "2027-07-25", "w": "Sunday", "h": "21 Ṣafar 1449", "tz": "BST", "fajr": "02:42", "sun": "04:52", "dhuhr": "13:15", "asr": "17:38", "sunset": "21:37", "isha": "22:39"}, {"d": "2027-07-26", "w": "Monday", "h": "22 Ṣafar 1449", "tz": "BST", "fajr": "02:42", "sun": "04:54", "dhuhr": "13:15", "asr": "17:38", "sunset": "21:35", "isha": "22:37"}, {"d": "2027-07-27", "w": "Tuesday", "h": "23 Ṣafar 1449", "tz": "BST", "fajr": "02:43", "sun": "04:56", "dhuhr": "13:15", "asr": "17:37", "sunset": "21:33", "isha": "22:36"}, {"d": "2027-07-28", "w": "Wednesday", "h": "24 Ṣafar 1449", "tz": "BST", "fajr": "02:44", "sun": "04:58", "dhuhr": "13:15", "asr": "17:36", "sunset": "21:31", "isha": "22:35"}, {"d": "2027-07-29", "w": "Thursday", "h": "25 Ṣafar 1449", "tz": "BST", "fajr": "02:45", "sun": "05:00", "dhuhr": "13:15", "asr": "17:35", "sunset": "21:29", "isha": "22:33"}, {"d": "2027-07-30", "w": "Friday", "h": "26 Ṣafar 1449", "tz": "BST", "fajr": "02:45", "sun": "05:02", "dhuhr": "13:15", "asr": "17:35", "sunset": "21:27", "isha": "22:32"}, {"d": "2027-07-31", "w": "Saturday", "h": "27 Ṣafar 1449", "tz": "BST", "fajr": "02:46", "sun": "05:04", "dhuhr": "13:15", "asr": "17:34", "sunset": "21:25", "isha": "22:30"}, {"d": "2027-08-01", "w": "Sunday", "h": "28 Ṣafar 1449", "tz": "BST", "fajr": "02:47", "sun": "05:06", "dhuhr": "13:15", "asr": "17:33", "sunset": "21:23", "isha": "22:29"}, {"d": "2027-08-02", "w": "Monday", "h": "29 Ṣafar 1449", "tz": "BST", "fajr": "02:48", "sun": "05:08", "dhuhr": "13:15", "asr": "17:32", "sunset": "21:20", "isha": "22:27"}, {"d": "2027-08-03", "w": "Tuesday", "h": "1 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:48", "sun": "05:10", "dhuhr": "13:15", "asr": "17:31", "sunset": "21:18", "isha": "22:26"}, {"d": "2027-08-04", "w": "Wednesday", "h": "2 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:49", "sun": "05:12", "dhuhr": "13:15", "asr": "17:30", "sunset": "21:16", "isha": "22:24"}, {"d": "2027-08-05", "w": "Thursday", "h": "3 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:50", "sun": "05:14", "dhuhr": "13:14", "asr": "17:29", "sunset": "21:14", "isha": "22:22"}, {"d": "2027-08-06", "w": "Friday", "h": "4 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:51", "sun": "05:16", "dhuhr": "13:14", "asr": "17:28", "sunset": "21:12", "isha": "22:21"}, {"d": "2027-08-07", "w": "Saturday", "h": "5 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:51", "sun": "05:18", "dhuhr": "13:14", "asr": "17:27", "sunset": "21:09", "isha": "22:19"}, {"d": "2027-08-08", "w": "Sunday", "h": "6 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:52", "sun": "05:20", "dhuhr": "13:14", "asr": "17:26", "sunset": "21:07", "isha": "22:17"}, {"d": "2027-08-09", "w": "Monday", "h": "7 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:53", "sun": "05:22", "dhuhr": "13:14", "asr": "17:25", "sunset": "21:05", "isha": "22:16"}, {"d": "2027-08-10", "w": "Tuesday", "h": "8 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:54", "sun": "05:24", "dhuhr": "13:14", "asr": "17:24", "sunset": "21:02", "isha": "22:14"}, {"d": "2027-08-11", "w": "Wednesday", "h": "9 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:54", "sun": "05:26", "dhuhr": "13:14", "asr": "17:23", "sunset": "21:00", "isha": "22:12"}, {"d": "2027-08-12", "w": "Thursday", "h": "10 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:55", "sun": "05:28", "dhuhr": "13:13", "asr": "17:21", "sunset": "20:58", "isha": "22:11"}, {"d": "2027-08-13", "w": "Friday", "h": "11 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:56", "sun": "05:30", "dhuhr": "13:13", "asr": "17:20", "sunset": "20:55", "isha": "22:09"}, {"d": "2027-08-14", "w": "Saturday", "h": "12 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:56", "sun": "05:32", "dhuhr": "13:13", "asr": "17:19", "sunset": "20:53", "isha": "22:07"}, {"d": "2027-08-15", "w": "Sunday", "h": "13 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:57", "sun": "05:34", "dhuhr": "13:13", "asr": "17:18", "sunset": "20:50", "isha": "22:05"}, {"d": "2027-08-16", "w": "Monday", "h": "14 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:58", "sun": "05:37", "dhuhr": "13:13", "asr": "17:16", "sunset": "20:48", "isha": "22:03"}, {"d": "2027-08-17", "w": "Tuesday", "h": "15 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:59", "sun": "05:39", "dhuhr": "13:13", "asr": "17:15", "sunset": "20:45", "isha": "22:01"}, {"d": "2027-08-18", "w": "Wednesday", "h": "16 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "02:59", "sun": "05:41", "dhuhr": "13:12", "asr": "17:14", "sunset": "20:43", "isha": "22:00"}, {"d": "2027-08-19", "w": "Thursday", "h": "17 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:00", "sun": "05:43", "dhuhr": "13:12", "asr": "17:12", "sunset": "20:40", "isha": "21:58"}, {"d": "2027-08-20", "w": "Friday", "h": "18 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:01", "sun": "05:45", "dhuhr": "13:12", "asr": "17:11", "sunset": "20:38", "isha": "21:56"}, {"d": "2027-08-21", "w": "Saturday", "h": "19 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:01", "sun": "05:47", "dhuhr": "13:12", "asr": "17:10", "sunset": "20:35", "isha": "21:54"}, {"d": "2027-08-22", "w": "Sunday", "h": "20 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:02", "sun": "05:49", "dhuhr": "13:11", "asr": "17:08", "sunset": "20:33", "isha": "21:52"}, {"d": "2027-08-23", "w": "Monday", "h": "21 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:03", "sun": "05:51", "dhuhr": "13:11", "asr": "17:07", "sunset": "20:30", "isha": "21:50"}, {"d": "2027-08-24", "w": "Tuesday", "h": "22 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:03", "sun": "05:53", "dhuhr": "13:11", "asr": "17:05", "sunset": "20:27", "isha": "21:48"}, {"d": "2027-08-25", "w": "Wednesday", "h": "23 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:06", "sun": "05:55", "dhuhr": "13:11", "asr": "17:04", "sunset": "20:25", "isha": "21:46"}, {"d": "2027-08-26", "w": "Thursday", "h": "24 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:10", "sun": "05:57", "dhuhr": "13:10", "asr": "17:02", "sunset": "20:22", "isha": "21:44"}, {"d": "2027-08-27", "w": "Friday", "h": "25 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:15", "sun": "05:59", "dhuhr": "13:10", "asr": "17:01", "sunset": "20:19", "isha": "21:42"}, {"d": "2027-08-28", "w": "Saturday", "h": "26 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:19", "sun": "06:01", "dhuhr": "13:10", "asr": "16:59", "sunset": "20:17", "isha": "21:40"}, {"d": "2027-08-29", "w": "Sunday", "h": "27 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:23", "sun": "06:03", "dhuhr": "13:09", "asr": "16:58", "sunset": "20:14", "isha": "21:38"}, {"d": "2027-08-30", "w": "Monday", "h": "28 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:27", "sun": "06:06", "dhuhr": "13:09", "asr": "16:56", "sunset": "20:11", "isha": "21:36"}, {"d": "2027-08-31", "w": "Tuesday", "h": "29 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:31", "sun": "06:08", "dhuhr": "13:09", "asr": "16:54", "sunset": "20:09", "isha": "21:34"}, {"d": "2027-09-01", "w": "Wednesday", "h": "30 Rabīʿ al-awwal 1449", "tz": "BST", "fajr": "03:35", "sun": "06:10", "dhuhr": "13:08", "asr": "16:53", "sunset": "20:06", "isha": "21:32"}, {"d": "2027-09-02", "w": "Thursday", "h": "1 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:38", "sun": "06:12", "dhuhr": "13:08", "asr": "16:51", "sunset": "20:03", "isha": "21:30"}, {"d": "2027-09-03", "w": "Friday", "h": "2 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:42", "sun": "06:14", "dhuhr": "13:08", "asr": "16:49", "sunset": "20:01", "isha": "21:28"}, {"d": "2027-09-04", "w": "Saturday", "h": "3 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:46", "sun": "06:16", "dhuhr": "13:07", "asr": "16:48", "sunset": "19:58", "isha": "21:26"}, {"d": "2027-09-05", "w": "Sunday", "h": "4 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:49", "sun": "06:18", "dhuhr": "13:07", "asr": "16:46", "sunset": "19:55", "isha": "21:24"}, {"d": "2027-09-06", "w": "Monday", "h": "5 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:52", "sun": "06:20", "dhuhr": "13:07", "asr": "16:44", "sunset": "19:53", "isha": "21:22"}, {"d": "2027-09-07", "w": "Tuesday", "h": "6 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:56", "sun": "06:22", "dhuhr": "13:06", "asr": "16:42", "sunset": "19:50", "isha": "21:20"}, {"d": "2027-09-08", "w": "Wednesday", "h": "7 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "03:59", "sun": "06:24", "dhuhr": "13:06", "asr": "16:41", "sunset": "19:47", "isha": "21:18"}, {"d": "2027-09-09", "w": "Thursday", "h": "8 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:02", "sun": "06:26", "dhuhr": "13:06", "asr": "16:39", "sunset": "19:44", "isha": "21:16"}, {"d": "2027-09-10", "w": "Friday", "h": "9 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:05", "sun": "06:28", "dhuhr": "13:05", "asr": "16:37", "sunset": "19:42", "isha": "21:14"}, {"d": "2027-09-11", "w": "Saturday", "h": "10 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:08", "sun": "06:30", "dhuhr": "13:05", "asr": "16:35", "sunset": "19:39", "isha": "21:12"}, {"d": "2027-09-12", "w": "Sunday", "h": "11 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:11", "sun": "06:32", "dhuhr": "13:05", "asr": "16:33", "sunset": "19:36", "isha": "21:10"}, {"d": "2027-09-13", "w": "Monday", "h": "12 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:14", "sun": "06:34", "dhuhr": "13:04", "asr": "16:32", "sunset": "19:33", "isha": "21:08"}, {"d": "2027-09-14", "w": "Tuesday", "h": "13 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:17", "sun": "06:36", "dhuhr": "13:04", "asr": "16:30", "sunset": "19:31", "isha": "21:06"}, {"d": "2027-09-15", "w": "Wednesday", "h": "14 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:20", "sun": "06:38", "dhuhr": "13:04", "asr": "16:28", "sunset": "19:28", "isha": "21:04"}, {"d": "2027-09-16", "w": "Thursday", "h": "15 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:23", "sun": "06:40", "dhuhr": "13:03", "asr": "16:26", "sunset": "19:25", "isha": "21:02"}, {"d": "2027-09-17", "w": "Friday", "h": "16 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:26", "sun": "06:42", "dhuhr": "13:03", "asr": "16:24", "sunset": "19:22", "isha": "20:59"}, {"d": "2027-09-18", "w": "Saturday", "h": "17 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:29", "sun": "06:44", "dhuhr": "13:03", "asr": "16:22", "sunset": "19:19", "isha": "20:57"}, {"d": "2027-09-19", "w": "Sunday", "h": "18 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:31", "sun": "06:47", "dhuhr": "13:02", "asr": "16:20", "sunset": "19:17", "isha": "20:55"}, {"d": "2027-09-20", "w": "Monday", "h": "19 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:34", "sun": "06:49", "dhuhr": "13:02", "asr": "16:18", "sunset": "19:14", "isha": "20:53"}, {"d": "2027-09-21", "w": "Tuesday", "h": "20 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:37", "sun": "06:51", "dhuhr": "13:02", "asr": "16:16", "sunset": "19:11", "isha": "20:51"}, {"d": "2027-09-22", "w": "Wednesday", "h": "21 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:39", "sun": "06:53", "dhuhr": "13:01", "asr": "16:14", "sunset": "19:08", "isha": "20:49"}, {"d": "2027-09-23", "w": "Thursday", "h": "22 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:42", "sun": "06:55", "dhuhr": "13:01", "asr": "16:13", "sunset": "19:06", "isha": "20:47"}, {"d": "2027-09-24", "w": "Friday", "h": "23 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:44", "sun": "06:57", "dhuhr": "13:00", "asr": "16:11", "sunset": "19:03", "isha": "20:45"}, {"d": "2027-09-25", "w": "Saturday", "h": "24 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:47", "sun": "06:59", "dhuhr": "13:00", "asr": "16:09", "sunset": "19:00", "isha": "20:43"}, {"d": "2027-09-26", "w": "Sunday", "h": "25 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:50", "sun": "07:01", "dhuhr": "13:00", "asr": "16:07", "sunset": "18:57", "isha": "20:41"}, {"d": "2027-09-27", "w": "Monday", "h": "26 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:52", "sun": "07:03", "dhuhr": "12:59", "asr": "16:05", "sunset": "18:55", "isha": "20:39"}, {"d": "2027-09-28", "w": "Tuesday", "h": "27 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:54", "sun": "07:05", "dhuhr": "12:59", "asr": "16:03", "sunset": "18:52", "isha": "20:37"}, {"d": "2027-09-29", "w": "Wednesday", "h": "28 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:57", "sun": "07:07", "dhuhr": "12:59", "asr": "16:01", "sunset": "18:49", "isha": "20:35"}, {"d": "2027-09-30", "w": "Thursday", "h": "29 Rabīʿ al-thānī 1449", "tz": "BST", "fajr": "04:59", "sun": "07:09", "dhuhr": "12:58", "asr": "15:59", "sunset": "18:46", "isha": "20:32"}, {"d": "2027-10-01", "w": "Friday", "h": "1 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:02", "sun": "07:11", "dhuhr": "12:58", "asr": "15:57", "sunset": "18:44", "isha": "20:29"}, {"d": "2027-10-02", "w": "Saturday", "h": "2 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:04", "sun": "07:13", "dhuhr": "12:58", "asr": "15:55", "sunset": "18:41", "isha": "20:27"}, {"d": "2027-10-03", "w": "Sunday", "h": "3 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:06", "sun": "07:16", "dhuhr": "12:57", "asr": "15:53", "sunset": "18:38", "isha": "20:24"}, {"d": "2027-10-04", "w": "Monday", "h": "4 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:09", "sun": "07:18", "dhuhr": "12:57", "asr": "15:51", "sunset": "18:35", "isha": "20:21"}, {"d": "2027-10-05", "w": "Tuesday", "h": "5 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:11", "sun": "07:20", "dhuhr": "12:57", "asr": "15:49", "sunset": "18:33", "isha": "20:18"}, {"d": "2027-10-06", "w": "Wednesday", "h": "6 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:13", "sun": "07:22", "dhuhr": "12:57", "asr": "15:47", "sunset": "18:30", "isha": "20:15"}, {"d": "2027-10-07", "w": "Thursday", "h": "7 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:16", "sun": "07:24", "dhuhr": "12:56", "asr": "15:45", "sunset": "18:27", "isha": "20:13"}, {"d": "2027-10-08", "w": "Friday", "h": "8 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:18", "sun": "07:26", "dhuhr": "12:56", "asr": "15:43", "sunset": "18:25", "isha": "20:10"}, {"d": "2027-10-09", "w": "Saturday", "h": "9 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:20", "sun": "07:28", "dhuhr": "12:56", "asr": "15:41", "sunset": "18:22", "isha": "20:07"}, {"d": "2027-10-10", "w": "Sunday", "h": "10 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:22", "sun": "07:30", "dhuhr": "12:55", "asr": "15:39", "sunset": "18:19", "isha": "20:04"}, {"d": "2027-10-11", "w": "Monday", "h": "11 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:25", "sun": "07:32", "dhuhr": "12:55", "asr": "15:37", "sunset": "18:17", "isha": "20:02"}, {"d": "2027-10-12", "w": "Tuesday", "h": "12 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:27", "sun": "07:35", "dhuhr": "12:55", "asr": "15:35", "sunset": "18:14", "isha": "19:59"}, {"d": "2027-10-13", "w": "Wednesday", "h": "13 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:29", "sun": "07:37", "dhuhr": "12:55", "asr": "15:33", "sunset": "18:11", "isha": "19:57"}, {"d": "2027-10-14", "w": "Thursday", "h": "14 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:31", "sun": "07:39", "dhuhr": "12:54", "asr": "15:31", "sunset": "18:09", "isha": "19:54"}, {"d": "2027-10-15", "w": "Friday", "h": "15 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:33", "sun": "07:41", "dhuhr": "12:54", "asr": "15:29", "sunset": "18:06", "isha": "19:51"}, {"d": "2027-10-16", "w": "Saturday", "h": "16 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:35", "sun": "07:43", "dhuhr": "12:54", "asr": "15:27", "sunset": "18:04", "isha": "19:49"}, {"d": "2027-10-17", "w": "Sunday", "h": "17 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:37", "sun": "07:45", "dhuhr": "12:54", "asr": "15:25", "sunset": "18:01", "isha": "19:46"}, {"d": "2027-10-18", "w": "Monday", "h": "18 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:40", "sun": "07:48", "dhuhr": "12:54", "asr": "15:23", "sunset": "17:58", "isha": "19:44"}, {"d": "2027-10-19", "w": "Tuesday", "h": "19 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:42", "sun": "07:50", "dhuhr": "12:53", "asr": "15:21", "sunset": "17:56", "isha": "19:42"}, {"d": "2027-10-20", "w": "Wednesday", "h": "20 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:44", "sun": "07:52", "dhuhr": "12:53", "asr": "15:19", "sunset": "17:53", "isha": "19:39"}, {"d": "2027-10-21", "w": "Thursday", "h": "21 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:46", "sun": "07:54", "dhuhr": "12:53", "asr": "15:17", "sunset": "17:51", "isha": "19:37"}, {"d": "2027-10-22", "w": "Friday", "h": "22 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:48", "sun": "07:56", "dhuhr": "12:53", "asr": "15:15", "sunset": "17:48", "isha": "19:35"}, {"d": "2027-10-23", "w": "Saturday", "h": "23 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:50", "sun": "07:59", "dhuhr": "12:53", "asr": "15:13", "sunset": "17:46", "isha": "19:32"}, {"d": "2027-10-24", "w": "Sunday", "h": "24 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:52", "sun": "08:01", "dhuhr": "12:53", "asr": "15:11", "sunset": "17:43", "isha": "19:30"}, {"d": "2027-10-25", "w": "Monday", "h": "25 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:54", "sun": "08:03", "dhuhr": "12:52", "asr": "15:10", "sunset": "17:41", "isha": "19:28"}, {"d": "2027-10-26", "w": "Tuesday", "h": "26 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:56", "sun": "08:05", "dhuhr": "12:52", "asr": "15:08", "sunset": "17:38", "isha": "19:26"}, {"d": "2027-10-27", "w": "Wednesday", "h": "27 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "05:58", "sun": "08:07", "dhuhr": "12:52", "asr": "15:06", "sunset": "17:36", "isha": "19:23"}, {"d": "2027-10-28", "w": "Thursday", "h": "28 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "06:00", "sun": "08:10", "dhuhr": "12:52", "asr": "15:04", "sunset": "17:34", "isha": "19:21"}, {"d": "2027-10-29", "w": "Friday", "h": "29 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "06:02", "sun": "08:12", "dhuhr": "12:52", "asr": "15:02", "sunset": "17:31", "isha": "19:19"}, {"d": "2027-10-30", "w": "Saturday", "h": "30 Jumādá al-ūlá 1449", "tz": "BST", "fajr": "06:04", "sun": "08:14", "dhuhr": "12:52", "asr": "15:01", "sunset": "17:29", "isha": "19:17"}, {"d": "2027-10-31", "w": "Sunday", "h": "1 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:06", "sun": "07:16", "dhuhr": "11:52", "asr": "13:59", "sunset": "16:27", "isha": "18:15"}, {"d": "2027-11-01", "w": "Monday", "h": "2 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:08", "sun": "07:19", "dhuhr": "11:52", "asr": "13:57", "sunset": "16:24", "isha": "18:13"}, {"d": "2027-11-02", "w": "Tuesday", "h": "3 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:10", "sun": "07:21", "dhuhr": "11:52", "asr": "13:55", "sunset": "16:22", "isha": "18:11"}, {"d": "2027-11-03", "w": "Wednesday", "h": "4 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:12", "sun": "07:23", "dhuhr": "11:52", "asr": "13:54", "sunset": "16:20", "isha": "18:09"}, {"d": "2027-11-04", "w": "Thursday", "h": "5 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:13", "sun": "07:25", "dhuhr": "11:52", "asr": "13:52", "sunset": "16:17", "isha": "18:07"}, {"d": "2027-11-05", "w": "Friday", "h": "6 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:15", "sun": "07:28", "dhuhr": "11:52", "asr": "13:50", "sunset": "16:15", "isha": "18:05"}, {"d": "2027-11-06", "w": "Saturday", "h": "7 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:17", "sun": "07:30", "dhuhr": "11:52", "asr": "13:49", "sunset": "16:13", "isha": "18:04"}, {"d": "2027-11-07", "w": "Sunday", "h": "8 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:19", "sun": "07:32", "dhuhr": "11:52", "asr": "13:47", "sunset": "16:11", "isha": "18:02"}, {"d": "2027-11-08", "w": "Monday", "h": "9 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:21", "sun": "07:34", "dhuhr": "11:52", "asr": "13:46", "sunset": "16:09", "isha": "18:00"}, {"d": "2027-11-09", "w": "Tuesday", "h": "10 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:23", "sun": "07:36", "dhuhr": "11:52", "asr": "13:44", "sunset": "16:07", "isha": "17:58"}, {"d": "2027-11-10", "w": "Wednesday", "h": "11 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:25", "sun": "07:39", "dhuhr": "11:52", "asr": "13:43", "sunset": "16:05", "isha": "17:57"}, {"d": "2027-11-11", "w": "Thursday", "h": "12 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:26", "sun": "07:41", "dhuhr": "11:52", "asr": "13:41", "sunset": "16:03", "isha": "17:55"}, {"d": "2027-11-12", "w": "Friday", "h": "13 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:28", "sun": "07:43", "dhuhr": "11:52", "asr": "13:40", "sunset": "16:01", "isha": "17:54"}, {"d": "2027-11-13", "w": "Saturday", "h": "14 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:30", "sun": "07:45", "dhuhr": "11:53", "asr": "13:38", "sunset": "15:59", "isha": "17:52"}, {"d": "2027-11-14", "w": "Sunday", "h": "15 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:32", "sun": "07:47", "dhuhr": "11:53", "asr": "13:37", "sunset": "15:57", "isha": "17:51"}, {"d": "2027-11-15", "w": "Monday", "h": "16 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:33", "sun": "07:50", "dhuhr": "11:53", "asr": "13:36", "sunset": "15:55", "isha": "17:49"}, {"d": "2027-11-16", "w": "Tuesday", "h": "17 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:35", "sun": "07:52", "dhuhr": "11:53", "asr": "13:34", "sunset": "15:53", "isha": "17:48"}, {"d": "2027-11-17", "w": "Wednesday", "h": "18 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:37", "sun": "07:54", "dhuhr": "11:53", "asr": "13:33", "sunset": "15:52", "isha": "17:46"}, {"d": "2027-11-18", "w": "Thursday", "h": "19 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:39", "sun": "07:56", "dhuhr": "11:53", "asr": "13:32", "sunset": "15:50", "isha": "17:45"}, {"d": "2027-11-19", "w": "Friday", "h": "20 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:40", "sun": "07:58", "dhuhr": "11:54", "asr": "13:31", "sunset": "15:48", "isha": "17:44"}, {"d": "2027-11-20", "w": "Saturday", "h": "21 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:42", "sun": "08:00", "dhuhr": "11:54", "asr": "13:29", "sunset": "15:47", "isha": "17:43"}, {"d": "2027-11-21", "w": "Sunday", "h": "22 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:43", "sun": "08:02", "dhuhr": "11:54", "asr": "13:28", "sunset": "15:45", "isha": "17:42"}, {"d": "2027-11-22", "w": "Monday", "h": "23 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:45", "sun": "08:04", "dhuhr": "11:54", "asr": "13:27", "sunset": "15:44", "isha": "17:40"}, {"d": "2027-11-23", "w": "Tuesday", "h": "24 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:47", "sun": "08:06", "dhuhr": "11:55", "asr": "13:26", "sunset": "15:42", "isha": "17:39"}, {"d": "2027-11-24", "w": "Wednesday", "h": "25 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:48", "sun": "08:09", "dhuhr": "11:55", "asr": "13:25", "sunset": "15:41", "isha": "17:38"}, {"d": "2027-11-25", "w": "Thursday", "h": "26 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:50", "sun": "08:10", "dhuhr": "11:55", "asr": "13:24", "sunset": "15:39", "isha": "17:37"}, {"d": "2027-11-26", "w": "Friday", "h": "27 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:51", "sun": "08:12", "dhuhr": "11:56", "asr": "13:23", "sunset": "15:38", "isha": "17:37"}, {"d": "2027-11-27", "w": "Saturday", "h": "28 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:53", "sun": "08:14", "dhuhr": "11:56", "asr": "13:23", "sunset": "15:37", "isha": "17:36"}, {"d": "2027-11-28", "w": "Sunday", "h": "29 Jumādá al-ākhirah 1449", "tz": "GMT", "fajr": "05:54", "sun": "08:16", "dhuhr": "11:56", "asr": "13:22", "sunset": "15:35", "isha": "17:35"}, {"d": "2027-11-29", "w": "Monday", "h": "1 Rajab 1449", "tz": "GMT", "fajr": "05:56", "sun": "08:18", "dhuhr": "11:57", "asr": "13:21", "sunset": "15:34", "isha": "17:34"}, {"d": "2027-11-30", "w": "Tuesday", "h": "2 Rajab 1449", "tz": "GMT", "fajr": "05:57", "sun": "08:20", "dhuhr": "11:57", "asr": "13:20", "sunset": "15:33", "isha": "17:34"}, {"d": "2027-12-01", "w": "Wednesday", "h": "3 Rajab 1449", "tz": "GMT", "fajr": "05:58", "sun": "08:22", "dhuhr": "11:57", "asr": "13:20", "sunset": "15:32", "isha": "17:33"}, {"d": "2027-12-02", "w": "Thursday", "h": "4 Rajab 1449", "tz": "GMT", "fajr": "06:00", "sun": "08:23", "dhuhr": "11:58", "asr": "13:19", "sunset": "15:31", "isha": "17:32"}, {"d": "2027-12-03", "w": "Friday", "h": "5 Rajab 1449", "tz": "GMT", "fajr": "06:01", "sun": "08:25", "dhuhr": "11:58", "asr": "13:18", "sunset": "15:30", "isha": "17:32"}, {"d": "2027-12-04", "w": "Saturday", "h": "6 Rajab 1449", "tz": "GMT", "fajr": "06:02", "sun": "08:27", "dhuhr": "11:58", "asr": "13:18", "sunset": "15:30", "isha": "17:31"}, {"d": "2027-12-05", "w": "Sunday", "h": "7 Rajab 1449", "tz": "GMT", "fajr": "06:03", "sun": "08:28", "dhuhr": "11:59", "asr": "13:17", "sunset": "15:29", "isha": "17:31"}, {"d": "2027-12-06", "w": "Monday", "h": "8 Rajab 1449", "tz": "GMT", "fajr": "06:05", "sun": "08:30", "dhuhr": "11:59", "asr": "13:17", "sunset": "15:28", "isha": "17:31"}, {"d": "2027-12-07", "w": "Tuesday", "h": "9 Rajab 1449", "tz": "GMT", "fajr": "06:06", "sun": "08:31", "dhuhr": "12:00", "asr": "13:16", "sunset": "15:28", "isha": "17:30"}, {"d": "2027-12-08", "w": "Wednesday", "h": "10 Rajab 1449", "tz": "GMT", "fajr": "06:07", "sun": "08:33", "dhuhr": "12:00", "asr": "13:16", "sunset": "15:27", "isha": "17:30"}, {"d": "2027-12-09", "w": "Thursday", "h": "11 Rajab 1449", "tz": "GMT", "fajr": "06:08", "sun": "08:34", "dhuhr": "12:01", "asr": "13:16", "sunset": "15:26", "isha": "17:30"}, {"d": "2027-12-10", "w": "Friday", "h": "12 Rajab 1449", "tz": "GMT", "fajr": "06:09", "sun": "08:36", "dhuhr": "12:01", "asr": "13:15", "sunset": "15:26", "isha": "17:30"}, {"d": "2027-12-11", "w": "Saturday", "h": "13 Rajab 1449", "tz": "GMT", "fajr": "06:10", "sun": "08:37", "dhuhr": "12:01", "asr": "13:15", "sunset": "15:26", "isha": "17:30"}, {"d": "2027-12-12", "w": "Sunday", "h": "14 Rajab 1449", "tz": "GMT", "fajr": "06:11", "sun": "08:38", "dhuhr": "12:02", "asr": "13:15", "sunset": "15:26", "isha": "17:29"}, {"d": "2027-12-13", "w": "Monday", "h": "15 Rajab 1449", "tz": "GMT", "fajr": "06:12", "sun": "08:39", "dhuhr": "12:02", "asr": "13:15", "sunset": "15:25", "isha": "17:30"}, {"d": "2027-12-14", "w": "Tuesday", "h": "16 Rajab 1449", "tz": "GMT", "fajr": "06:13", "sun": "08:40", "dhuhr": "12:03", "asr": "13:15", "sunset": "15:25", "isha": "17:30"}, {"d": "2027-12-15", "w": "Wednesday", "h": "17 Rajab 1449", "tz": "GMT", "fajr": "06:14", "sun": "08:41", "dhuhr": "12:03", "asr": "13:15", "sunset": "15:25", "isha": "17:30"}, {"d": "2027-12-16", "w": "Thursday", "h": "18 Rajab 1449", "tz": "GMT", "fajr": "06:14", "sun": "08:42", "dhuhr": "12:04", "asr": "13:15", "sunset": "15:25", "isha": "17:30"}, {"d": "2027-12-17", "w": "Friday", "h": "19 Rajab 1449", "tz": "GMT", "fajr": "06:15", "sun": "08:43", "dhuhr": "12:04", "asr": "13:15", "sunset": "15:25", "isha": "17:30"}, {"d": "2027-12-18", "w": "Saturday", "h": "20 Rajab 1449", "tz": "GMT", "fajr": "06:16", "sun": "08:44", "dhuhr": "12:05", "asr": "13:15", "sunset": "15:26", "isha": "17:30"}, {"d": "2027-12-19", "w": "Sunday", "h": "21 Rajab 1449", "tz": "GMT", "fajr": "06:17", "sun": "08:45", "dhuhr": "12:05", "asr": "13:15", "sunset": "15:26", "isha": "17:31"}, {"d": "2027-12-20", "w": "Monday", "h": "22 Rajab 1449", "tz": "GMT", "fajr": "06:17", "sun": "08:45", "dhuhr": "12:06", "asr": "13:16", "sunset": "15:26", "isha": "17:31"}, {"d": "2027-12-21", "w": "Tuesday", "h": "23 Rajab 1449", "tz": "GMT", "fajr": "06:18", "sun": "08:46", "dhuhr": "12:06", "asr": "13:16", "sunset": "15:27", "isha": "17:32"}, {"d": "2027-12-22", "w": "Wednesday", "h": "24 Rajab 1449", "tz": "GMT", "fajr": "06:18", "sun": "08:46", "dhuhr": "12:07", "asr": "13:16", "sunset": "15:27", "isha": "17:32"}, {"d": "2027-12-23", "w": "Thursday", "h": "25 Rajab 1449", "tz": "GMT", "fajr": "06:19", "sun": "08:47", "dhuhr": "12:07", "asr": "13:17", "sunset": "15:28", "isha": "17:33"}, {"d": "2027-12-24", "w": "Friday", "h": "26 Rajab 1449", "tz": "GMT", "fajr": "06:19", "sun": "08:47", "dhuhr": "12:08", "asr": "13:17", "sunset": "15:28", "isha": "17:33"}, {"d": "2027-12-25", "w": "Saturday", "h": "27 Rajab 1449", "tz": "GMT", "fajr": "06:19", "sun": "08:48", "dhuhr": "12:08", "asr": "13:18", "sunset": "15:29", "isha": "17:34"}, {"d": "2027-12-26", "w": "Sunday", "h": "28 Rajab 1449", "tz": "GMT", "fajr": "06:20", "sun": "08:48", "dhuhr": "12:09", "asr": "13:18", "sunset": "15:30", "isha": "17:35"}, {"d": "2027-12-27", "w": "Monday", "h": "29 Rajab 1449", "tz": "GMT", "fajr": "06:20", "sun": "08:48", "dhuhr": "12:09", "asr": "13:19", "sunset": "15:31", "isha": "17:35"}, {"d": "2027-12-28", "w": "Tuesday", "h": "30 Rajab 1449", "tz": "GMT", "fajr": "06:20", "sun": "08:48", "dhuhr": "12:10", "asr": "13:20", "sunset": "15:32", "isha": "17:36"}, {"d": "2027-12-29", "w": "Wednesday", "h": "1 Shaʿbān 1449", "tz": "GMT", "fajr": "06:20", "sun": "08:48", "dhuhr": "12:10", "asr": "13:20", "sunset": "15:33", "isha": "17:37"}, {"d": "2027-12-30", "w": "Thursday", "h": "2 Shaʿbān 1449", "tz": "GMT", "fajr": "06:21", "sun": "08:48", "dhuhr": "12:11", "asr": "13:21", "sunset": "15:34", "isha": "17:38"}, {"d": "2027-12-31", "w": "Friday", "h": "3 Shaʿbān 1449", "tz": "GMT", "fajr": "06:21", "sun": "08:48", "dhuhr": "12:11", "asr": "13:22", "sunset": "15:35", "isha": "17:39"}];
+
+const MONTHS_EN = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_AR = [
+  "يناير","فبراير","مارس","أبريل","مايو","يونيو",
+  "يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"
+];
+const DAYS_AR = {
+  "Sunday": "الأحد","Monday": "الإثنين","Tuesday": "الثلاثاء",
+  "Wednesday": "الأربعاء","Thursday": "الخميس","Friday": "الجمعة","Saturday": "السبت"
+};
+const DAYS_SHORT = {
+  "Sunday": "Sun","Monday": "Mon","Tuesday": "Tue","Wednesday": "Wed",
+  "Thursday": "Thu","Friday": "Fri","Saturday": "Sat"
+};
+
+/* Distinct theme per month using official visual-identity.momc.gov.sy palette & textures */
+const MONTH_THEMES = [
+  // 0: Jan — Coast Winter
+  { primary:"#495760", secondary:"#83949B", gradA:"#333D43", gradB:"#495760", gradC:"#657680", soft:"#E7EFF2", border:"#D2DCE3", accent:"#83949B", bg:"#FFFFFF", tex:"texture1.svg", texOp:0.045, tag:"Winter • الشتاء", strip:"رجب – شعبان ١٤٤٨ • شتاء أبردين" },
+  // 1: Feb — Ramadan Start (Pineal & Aramos)
+  { primary:"#126E70", secondary:"#52B5AB", gradA:"#0B3F41", gradB:"#126E70", gradC:"#8C7F6D", soft:"#EFF6F5", border:"#DFD5BE", accent:"#CBBBA0", bg:"#FFFEFC", tex:"texture2.svg", texOp:0.075, tag:"Ramadan 1448", strip:"" },
+  // 2: Mar — Ramadan & Eid al-Fitr (Pineal Deep & Aramos)
+  { primary:"#126E70", secondary:"#52B5AB", gradA:"#0D4B4D", gradB:"#126E70", gradC:"#52B5AB", soft:"#EBF7F5", border:"#CFE3DF", accent:"#CBBBA0", bg:"#FFFEFC", tex:"texture3.svg", texOp:0.075, tag:"Ramadan & Eid", strip:"" },
+  // 3: Apr — Cedar Spring
+  { primary:"#295B56", secondary:"#4F736E", gradA:"#1E4440", gradB:"#295B56", gradC:"#4F736E", soft:"#EEF4F3", border:"#D3E0DD", accent:"#89B7B8", bg:"#FFFFFF", tex:"texture1.svg", texOp:0.045, tag:"Spring • الربيع", strip:"شوال – ذو القعدة ١٤٤٨ • ربيع" },
+  // 4: May — Dhul Hijjah, Arafah, Hajj & Eid al-Adha
+  { primary:"#295B56", secondary:"#126E70", gradA:"#183D3A", gradB:"#126E70", gradC:"#8C7F6D", soft:"#EFF6F5", border:"#CCE0DC", accent:"#CBBBA0", bg:"#FFFEFC", tex:"texture2.svg", texOp:0.08,  tag:"Hajj & Eid al-Adha", strip:"" },
+  // 5: Jun — Mulbrys (Muharram 1449 & Ashura)
+  { primary:"#705163", secondary:"#896A7D", gradA:"#421A2A", gradB:"#705163", gradC:"#896A7D", soft:"#F4ECF0", border:"#DBC8D4", accent:"#B8A8B1", bg:"#FFFFFF", tex:"texture3.svg", texOp:0.055, tag:"Hijri 1449", strip:"بداية العام الهجري ١٤٤٩ • محرم" },
+  // 6: Jul — Aramos Summer
+  { primary:"#8C7F6D", secondary:"#CBBBA0", gradA:"#5C5244", gradB:"#736E62", gradC:"#8C7F6D", soft:"#F7F4F0", border:"#E5DCC3", accent:"#CBBBA0", bg:"#FFFEFC", tex:"texture1.svg", texOp:0.048, tag:"Summer • الصيف", strip:"محرم – صفر ١٤٤٩ • صيف أبردين" },
+  // 7: Aug — Pineal Breeze (Mawlid)
+  { primary:"#126E70", secondary:"#52B5AB", gradA:"#0D4B4D", gradB:"#126E70", gradC:"#52B5AB", soft:"#EBF7F5", border:"#CFE5E2", accent:"#9EE5DC", bg:"#FFFFFF", tex:"texture2.svg", texOp:0.05,  tag:"Rabi' al-Awwal", strip:"ربيع الأول ١٤٤٩ • شهر المولد النبوي الشريف" },
+  // 8: Sep — Warm Stone Autumn
+  { primary:"#665E50", secondary:"#8C7F6D", gradA:"#464037", gradB:"#665E50", gradC:"#8C7F6D", soft:"#F4F1EC", border:"#E0D9CD", accent:"#CBBBA0", bg:"#FFFFFF", tex:"texture3.svg", texOp:0.045, tag:"Autumn • الخريف", strip:"ربيع الأول – ربيع الآخر ١٤٤٩ • خريف" },
+  // 9: Oct — Coast Deep
+  { primary:"#424A4E", secondary:"#60676B", gradA:"#2F363A", gradB:"#424A4E", gradC:"#60676B", soft:"#ECF0F2", border:"#D5DCE0", accent:"#83949B", bg:"#FFFFFF", tex:"texture1.svg", texOp:0.045, tag:"Autumn • الخريف", strip:"ربيع الآخر – جمادى الأولى ١٤٤٩" },
+  // 10: Nov — Mulbrys Dusk
+  { primary:"#705163", secondary:"#896A7D", gradA:"#4F3444", gradB:"#705163", gradC:"#896A7D", soft:"#F5EFF3", border:"#DECED8", accent:"#B8A8B1", bg:"#FFFFFF", tex:"texture2.svg", texOp:0.045, tag:"Late Autumn", strip:"جمادى الأولى – جمادى الآخرة ١٤٤٩" },
+  // 11: Dec — Cedar & Pineal Winter
+  { primary:"#295B56", secondary:"#126E70", gradA:"#1B3E3B", gradB:"#295B56", gradC:"#126E70", soft:"#ECF4F3", border:"#CDE0DD", accent:"#89B7B8", bg:"#FFFFFF", tex:"texture3.svg", texOp:0.05,  tag:"Winter • الشتاء", strip:"جمادى الآخرة – رجب ١٤٤٩ • شتاء أبردين" }
+];
+
+const RAMADAN_THEME = {
+  primary:"#126E70", secondary:"#8C7F6D", gradA:"#0A3839", gradB:"#126E70", gradC:"#8C7F6D",
+  soft:"#EFECE4", border:"#DFD5BE", accent:"#CBBBA0", bg:"#FFFEFC", tex:"texture2.svg", texOp:0.09,
+  tag:"Ramadan 1448", strip:""
+};
+
+const selectedViews = new Set([0]);
+
+const DEFAULT_DATES = {
+  ramStart: "2027-02-08",
+  eidFitr: "2027-03-09",
+  eidAdha: "2027-05-16"
+};
+
+function loadSavedDates() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("aberdeen_2027_dates") || "{}");
+    return {
+      ramStart: saved.ramStart || DEFAULT_DATES.ramStart,
+      eidFitr: saved.eidFitr || DEFAULT_DATES.eidFitr,
+      eidAdha: saved.eidAdha || DEFAULT_DATES.eidAdha
+    };
+  } catch { return { ...DEFAULT_DATES }; }
+}
+function saveDates() {
+  try {
+    localStorage.setItem("aberdeen_2027_dates", JSON.stringify({
+      ramStart: opts.ramStart, eidFitr: opts.eidFitr, eidAdha: opts.eidAdha
+    }));
+  } catch {}
+}
+
+const initDates = loadSavedDates();
+const opts = {
+  use24h: false, arabicDays: true, showHijri: true,
+  maghrib5: true, dhuhr4: true, ramadanDecor: true,
+  subtitle: "Aberdeen, Scotland • أبردين، إسكتلندا",
+  ramStart: initDates.ramStart, eidFitr: initDates.eidFitr, eidAdha: initDates.eidAdha
+};
+
+function toMinutes(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+function addMinutes(hhmm, delta) {
+  const total = (toMinutes(hhmm) + delta + 1440) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+function formatTime(hhmm) {
+  if (opts.use24h) return hhmm;
+  let [h, m] = hhmm.split(":").map(Number);
+  h = h % 12;
+  if (h === 0) h = 12;
+  return `${h}:${String(m).padStart(2, "0")}`;
+}
+function dayDiff(isoA, isoB) {
+  const a = new Date(isoA + "T12:00:00Z");
+  const b = new Date(isoB + "T12:00:00Z");
+  return Math.round((b - a) / 86400000);
+}
+function getRamadanDayNum(row) {
+  const d = dayDiff(opts.ramStart, row.d);
+  if (d < 0 || row.d >= opts.eidFitr) return 0;
+  const maxLen = Math.min(30, Math.max(1, dayDiff(opts.ramStart, opts.eidFitr)));
+  return (d + 1 <= maxLen) ? d + 1 : 0;
+}
+function isRamadanDay(row) { return getRamadanDayNum(row) > 0; }
+function isEidFitr(row) { return row.d === opts.eidFitr; }
+function isArafah(row) { return dayDiff(row.d, opts.eidAdha) === 1; }
+function isEidAdha(row) { return row.d === opts.eidAdha; }
+function isTashriq(row) {
+  const diff = dayDiff(opts.eidAdha, row.d);
+  return diff >= 1 && diff <= 3;
+}
+function isDhulHijjahFirst10(row) {
+  const diff = dayDiff(row.d, opts.eidAdha);
+  return diff >= 2 && diff <= 9;
+}
+function isDSTSwitch(row) { return row.d === "2027-03-28" || row.d === "2027-10-31"; }
+function getOtherOccasion(row) {
+  const h = row.h;
+  if (h.startsWith("27 Rajab")) return { ar: "الإسراء والمعراج", en: "Isra' & Mi'raj*", cls: "is-occasion", badge: "badge-occasion" };
+  if (h.startsWith("15 Shaʿbān")) return { ar: "ليلة النصف من شعبان", en: "Mid-Sha'ban*", cls: "is-occasion", badge: "badge-occasion" };
+  if (h.startsWith("1 Muḥarram")) return { ar: "رأس السنة الهجرية ١٤٤٩", en: "Hijri New Year*", cls: "is-occasion", badge: "badge-newyear" };
+  if (h.startsWith("9 Muḥarram")) return { ar: "تاسوعاء", en: "Tasu'a*", cls: "is-ashura", badge: "badge-ashura" };
+  if (h.startsWith("10 Muḥarram")) return { ar: "يوم عاشوراء", en: "Ashura*", cls: "is-ashura", badge: "badge-ashura" };
+  if (h.startsWith("12 Rabīʿ al-awwal")) return { ar: "المولد النبوي", en: "Mawlid*", cls: "is-occasion", badge: "badge-occasion" };
+  return null;
+}
+function shortDate(iso) {
+  const [, m, d] = iso.split("-").map(Number);
+  return `${String(d).padStart(2, "0")} ${MONTHS_SHORT[m - 1]}`;
+}
+function hijriRangeLabel(rows) {
+  if (!rows.length) return "";
+  const first = rows[0].h.split(" ").slice(1).join(" ");
+  const last = rows[rows.length - 1].h.split(" ").slice(1).join(" ");
+  return first === last ? first : `${first} – ${last}`;
+}
+
+/* Three five-pointed stars — ALWAYS Syrian flag red (#CE1126) */
+function threeStarsSvg() {
+  return `<svg width="56" height="14" viewBox="0 0 56 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="10,2.5 11.4,6 15.2,6.2 12.2,8.5 13.1,12.2 10,10.2 6.9,12.2 7.8,8.5 4.8,6.2 8.6,6" fill="#CE1126"/>
+    <polygon points="28,0.8 29.6,4.8 33.8,5 30.5,7.5 31.5,11.6 28,9.4 24.5,11.6 25.5,7.5 22.2,5 26.4,4.8" fill="#CE1126"/>
+    <polygon points="46,2.5 47.4,6 51.2,6.2 48.2,8.5 49.1,12.2 46,10.2 42.9,12.2 43.8,8.5 40.8,6.2 44.6,6" fill="#CE1126"/>
+  </svg>`;
+}
+
+/* Distinctive header overlay SVG per month type */
+function headerArtwork(type) {
+  if (type === "ramadan") {
+    return `<svg class="header-pattern" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M180 22a24 24 0 1 0 24 37 18.5 18.5 0 1 1-24-37z" fill="#E5DCC3" opacity="0.52"/>
+      <g fill="#E5DCC3" opacity="0.5">
+        <line x1="628" y1="0" x2="628" y2="28" stroke="#E5DCC3" stroke-width="1.4"/>
+        <path d="M621 28h14l4 10-4 20h-14l-4-20z"/>
+        <rect x="624" y="58" width="8" height="3.5" rx="1"/>
+        <line x1="658" y1="0" x2="658" y2="18" stroke="#E5DCC3" stroke-width="1.1"/>
+        <path d="M653 18h10l3 7-3 14h-10l-3-14z"/>
+      </g>
+      <g fill="none" stroke="#E5DCC3" stroke-width="1" opacity="0.22">
+        <path d="M0,104 Q220,74 400,98 Q580,74 800,104"/>
+        <path d="M0,113 Q220,86 400,108 Q580,86 800,113"/>
+      </g>
+      <g fill="#F7F4F0" opacity="0.45">
+        <circle cx="245" cy="24" r="1.6"/><circle cx="275" cy="40" r="1.2"/>
+        <circle cx="560" cy="22" r="1.6"/><circle cx="590" cy="36" r="1.2"/>
+      </g>
+    </svg>`;
+  }
+  if (type === "hajj") {
+    return `<svg class="header-pattern" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Minimalist Kaaba geometric mark -->
+      <g transform="translate(612, 24)" opacity="0.42">
+        <polygon points="26,0 52,14 26,28 0,14" fill="#E5DCC3"/>
+        <polygon points="0,14 26,28 26,56 0,42" fill="#CBBBA0"/>
+        <polygon points="26,28 52,14 52,42 26,56" fill="#F7F4F0"/>
+        <line x1="0" y1="22" x2="26" y2="36" stroke="#126E70" stroke-width="2.5"/>
+        <line x1="26" y1="36" x2="52" y2="22" stroke="#126E70" stroke-width="2.5"/>
+      </g>
+      <path d="M180 26a20 20 0 1 0 20 31 15 15 0 1 1-20-31z" fill="#E5DCC3" opacity="0.4"/>
+      <g fill="none" stroke="#9EE5DC" stroke-width="1" opacity="0.22">
+        <path d="M0,104 Q220,74 400,98 Q580,74 800,104"/>
+      </g>
+    </svg>`;
+  }
+  if (type === "eid") {
+    return `<svg class="header-pattern" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M185 24a21 21 0 1 0 21 32 16 16 0 1 1-21-32z" fill="#E5DCC3" opacity="0.48"/>
+      <g fill="#F7F4F0" opacity="0.4">
+        <circle cx="590" cy="24" r="2.2"/><circle cx="622" cy="42" r="1.5"/>
+        <circle cx="648" cy="20" r="2"/><circle cx="240" cy="30" r="1.8"/>
+      </g>
+      <g fill="none" stroke="#E5DCC3" stroke-width="1" opacity="0.22">
+        <path d="M0,104 Q220,72 400,96 Q580,72 800,104"/>
+      </g>
+    </svg>`;
+  }
+  return `<svg class="header-pattern" viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#E5DCC3" stroke-width="1" opacity="0.22">
+      <path d="M0,98 Q220,66 400,92 Q580,66 800,98"/>
+      <path d="M0,106 Q220,78 400,100 Q580,78 800,106"/>
+    </g>
+  </svg>`;
+}
+
+function buildSheet(titleEn, titleAr, rows, theme, options = {}) {
+  const hasRamadan = rows.some(isRamadanDay);
+  const hasEidFitr = rows.some(isEidFitr);
+  const hasEidAdha = rows.some(isEidAdha);
+  const hasEid = hasEidFitr || hasEidAdha;
+  const hasOtherOcc = rows.some(r => !!getOtherOccasion(r));
+  const useRamadan = opts.ramadanDecor && (options.dedicatedRamadan || hasRamadan);
+  const useHajj = opts.ramadanDecor && hasEidAdha;
+  const useEid = opts.ramadanDecor && hasEid && !useRamadan && !useHajj;
+  const isSpecial = useRamadan || useHajj || (opts.ramadanDecor && hasEid);
+  const isSummer = rows.some(r => {
+    const m = parseInt(r.d.split("-")[1], 10);
+    return m >= 5 && m <= 8;
+  });
+  const tzs = [...new Set(rows.map(r => r.tz))].join(" / ");
+  const hijriLbl = hijriRangeLabel(rows);
+
+  const cssVars = [
+    `--t-primary:${theme.primary}`,
+    `--t-secondary:${theme.secondary}`,
+    `--t-grad-a:${theme.gradA}`,
+    `--t-grad-b:${theme.gradB}`,
+    `--t-grad-c:${theme.gradC}`,
+    `--t-soft:${theme.soft}`,
+    `--t-border:${theme.border}`,
+    `--t-accent:${theme.accent}`,
+    `--t-bg:${theme.bg}`,
+    `--t-tex-opacity:${theme.texOp}`,
+    `--t-tex-url:url('./syria-vi/${theme.tex}')`
+  ].join(";");
+
+  const artType = useRamadan ? "ramadan" : (useHajj ? "hajj" : (useEid ? "eid" : "normal"));
+
+  const rowHtml = rows.map(r => {
+    const isFri = r.w === "Friday";
+    const hDay = getRamadanDayNum(r);
+    const isRam = hDay > 0;
+    const isLast10 = isRam && hDay >= 21;
+    const isOddNight = isLast10 && (hDay % 2 === 1);
+    const isEF = isEidFitr(r);
+    const isEA = isEidAdha(r);
+    const isEid = isEF || isEA;
+    const isArf = isArafah(r);
+    const isTash = isTashriq(r);
+    const isDH = isDhulHijjahFirst10(r);
+    const occ = (!isEid && !isArf && !isRam) ? getOtherOccasion(r) : null;
+    const isDst = isDSTSwitch(r);
+
+    const classes = [];
+    if (isFri) classes.push("is-friday");
+    if (isRam) classes.push("is-ramadan");
+    if (isLast10) classes.push("is-last10");
+    if (isOddNight) classes.push("is-odd-night");
+    if (isDH) classes.push("is-dhulhijjah");
+    if (isTash) classes.push("is-tashriq");
+    if (isArf) classes.push("is-arafah");
+    if (isEid) classes.push("is-eid");
+    if (occ && opts.ramadanDecor) classes.push(occ.cls);
+
+    const notes = [];
+    if (isEF) notes.push(`<span class="badge badge-eid">✨ عيد الفطر • Eid al-Fitr*</span>`);
+    else if (isEA) notes.push(`<span class="badge badge-eid">✨ عيد الأضحى • Eid al-Adha*</span>`);
+    else if (isArf) notes.push(`<span class="badge badge-arafah">يوم عرفة • Arafah*</span>`);
+    else if (isTash) notes.push(`<span class="badge badge-tashriq">أيام التشريق • Tashriq</span>`);
+    else if (isRam) {
+      if (isOddNight && opts.ramadanDecor) notes.push(`<span class="badge badge-last10">🌙 رمضان ${hDay} • ليلة وتر</span>`);
+      else if (isLast10 && opts.ramadanDecor) notes.push(`<span class="badge badge-last10">رمضان ${hDay} • العشر الأواخر</span>`);
+      else if (hDay === 1) notes.push(`<span class="badge badge-ramadan">🌙 ١ رمضان* • Ramadan 1</span>`);
+      else notes.push(`<span class="badge badge-ramadan">رمضان ${hDay}</span>`);
+    } else if (isDH && dayDiff(r.d, opts.eidAdha) === 9) {
+      notes.push(`<span class="badge badge-dh">١ ذو الحجة* • Dhul Hijjah</span>`);
+    } else if (occ) {
+      notes.push(`<span class="badge ${occ.badge}">${occ.ar} • ${occ.en}</span>`);
+    }
+    if (isFri && !isEid) notes.push(`<span class="badge badge-jummah">الجمعة</span>`);
+    if (isDst) notes.push(`<span class="badge badge-dst">${r.tz === "BST" ? "BST +1h" : "GMT -1h"}</span>`);
+
+    const dhuhrVal = opts.dhuhr4 ? addMinutes(r.dhuhr, 4) : r.dhuhr;
+    const maghribVal = opts.maghrib5 ? addMinutes(r.sunset, 5) : r.sunset;
+    const dayTxt = opts.arabicDays ? DAYS_AR[r.w] : DAYS_SHORT[r.w];
+
+    return `<tr class="${classes.join(" ")}">
+      <td class="col-date">${shortDate(r.d)}${opts.showHijri ? `<span class="hijri-sub">${r.h}</span>` : ""}</td>
+      <td class="col-day">${dayTxt}</td>
+      <td class="col-notes">${notes.join(" ")}</td>
+      <td class="col-fajr">${formatTime(r.fajr)}</td>
+      <td class="col-sun">${formatTime(r.sun)}</td>
+      <td class="col-dhuhr">${formatTime(dhuhrVal)}</td>
+      <td class="col-asr">${formatTime(r.asr)}</td>
+      <td class="col-maghrib">${formatTime(maghribVal)}</td>
+      <td class="col-isha">${formatTime(r.isha)}</td>
+    </tr>`;
+  }).join("");
+
+  let ribbon = "";
+  if (useRamadan) {
+    ribbon = `<div class="occasion-ribbon ramadan-ribbon">
+      <span>🌙</span>
+      <span class="ar-greet">رمضان مبارك — تقبل الله منا ومنكم صالح الأعمال</span>
+      <span>•</span>
+      <span>${hasEidFitr ? "Ramadan 1448 &amp; Eid al-Fitr Mubarak" : "Ramadan Kareem 1448 — Suhoor &amp; Iftar highlighted"}</span>
+      <span>✨</span>
+    </div>`;
+  } else if (useHajj) {
+    ribbon = `<div class="occasion-ribbon hajj-ribbon">
+      <span>🕋</span>
+      <span class="ar-greet">عيد أضحى مبارك — أيام عشر ذي الحجة المباركة</span>
+      <span>•</span>
+      <span>Hajj, Day of Arafah &amp; Eid al-Adha 1448</span>
+      <span>✨</span>
+    </div>`;
+  } else if (useEid) {
+    ribbon = `<div class="occasion-ribbon eid-ribbon">
+      <span>✨</span>
+      <span class="ar-greet">عيد فطر مبارك — كل عام وأنتم بخير</span>
+      <span>•</span>
+      <span>Eid al-Fitr Mubarak 1448</span>
+      <span>🌙</span>
+    </div>`;
+  } else if (theme.strip) {
+    ribbon = `<div class="month-subtitle-strip">${theme.strip}</div>`;
+  }
+
+  const summerBanner = isSummer ? `
+    <div class="summer-note">
+      ⚠ High-latitude summer note (May–Aug): Persistent twilight occurs in Aberdeen. Verify Fajr (<i>aqrabul ayyām</i>) and Isha estimates once AMIC / Masjid Al-Hikmah publish their official 2027 timetable.
+    </div>` : "";
+
+  const emblemWm = isSpecial ? `<img class="sheet-emblem-wm" src="./syria-vi/logo.svg" alt="">` : "";
+  const thSuhoorCls = useRamadan ? "th-suhoor" : "";
+  const thIftarCls  = useRamadan ? "th-iftar" : "";
+
+  return `
+  <section class="sheet ${isSpecial ? "is-special" : ""} ${useRamadan ? "is-ramadan-theme" : ""} ${options.dedicatedRamadan ? "is-ramadan-dedicated" : ""} ${opts.ramadanDecor ? "decor-on" : ""}" style="${cssVars}">
+    <div class="sheet-texture"></div>
+    ${emblemWm}
+    <div>
+      <header class="sheet-header">
+        <div class="header-tex"></div>
+        ${headerArtwork(artType)}
+        <div class="header-left">
+          <img class="header-emblem" src="./syria-vi/logo.svg" alt="">
+          <div>
+            <div class="header-title-en">${titleEn}</div>
+            <div class="header-sub">${escapeHtml(opts.subtitle)}</div>
+          </div>
+        </div>
+        <div class="header-center">
+          <div class="header-bismillah">بسم الله الرحمن الرحيم</div>
+          <div class="header-title-ar">${titleAr}</div>
+        </div>
+        <div class="header-right">
+          <div class="header-hijri">${hijriLbl}</div>
+          <div class="header-tz-row">
+            <span class="header-tag">${theme.tag}</span>
+            <span class="header-tag">${tzs}</span>
+          </div>
+        </div>
+      </header>
+      <div class="syria-rule">
+        <div class="rule-line"></div>
+        <span class="rule-stars">${threeStarsSvg()}</span>
+        <div class="rule-line"></div>
+      </div>
+      ${ribbon}
+      <table class="timetable">
+        <colgroup>
+          <col class="c-date">
+          <col class="c-day">
+          <col class="c-notes">
+          <col class="c-time">
+          <col class="c-time">
+          <col class="c-time">
+          <col class="c-time">
+          <col class="c-time">
+          <col class="c-time">
+        </colgroup>
+        <thead>
+          <tr>
+            <th><span class="th-ar">التاريخ</span><span class="th-en">Date</span></th>
+            <th><span class="th-ar">اليوم</span><span class="th-en">Day</span></th>
+            <th><span class="th-ar">ملاحظات</span><span class="th-en">Notes</span></th>
+            <th class="${thSuhoorCls}"><span class="th-ar">الفجر</span><span class="th-en">${useRamadan ? "Suhoor / Fajr" : "Fajr"}</span></th>
+            <th><span class="th-ar">الشروق</span><span class="th-en">Sunrise</span></th>
+            <th><span class="th-ar">الظهر</span><span class="th-en">Dhuhr${opts.dhuhr4 ? " (+4m)" : ""}</span></th>
+            <th><span class="th-ar">العصر</span><span class="th-en">Asr (Mithl 1)</span></th>
+            <th class="${thIftarCls}"><span class="th-ar">المغرب</span><span class="th-en">${useRamadan ? "Iftar" : "Maghrib"}${opts.maghrib5 ? " (+5m)" : ""}</span></th>
+            <th><span class="th-ar">العشاء</span><span class="th-en">Isha</span></th>
+          </tr>
+        </thead>
+        <tbody>${rowHtml}</tbody>
+      </table>
+      ${summerBanner}
+    </div>
+    <footer class="sheet-footer">
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#D9F2EE"></span>Friday</span>
+        ${useRamadan ? `
+          <span class="legend-item"><span class="swatch" style="background:#F7F4F0;border-color:#CBBBA0"></span>Ramadan</span>
+          <span class="legend-item"><span class="swatch" style="background:#EAE0C7;border-color:#8C7F6D"></span>Last 10 (Odd bar)</span>
+        ` : ""}
+        ${hasEid ? `<span class="legend-item"><span class="swatch" style="background:#D9F2EE;border-color:#126E70"></span>Eid*</span>` : ""}
+        ${hasEidAdha ? `<span class="legend-item"><span class="swatch" style="background:#F5EFE0;border-color:#8C7F6D"></span>Arafah*</span>` : ""}
+        ${hasOtherOcc ? `<span class="legend-item"><span class="swatch" style="background:#E7EFF2;border-color:#495760"></span>Occasion*</span>` : ""}
+      </div>
+      <div>Aberdeen (57.15°N, 2.09°W) • Fajr 18°, Asr Shāfi‘ī, Isha 15°/1⁄7th night • *Moonsighting</div>
+    </footer>
+  </section>`;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function renderPills() {
+  const wrap = document.getElementById("monthPills");
+  const allMonthsSelected = [0,1,2,3,4,5,6,7,8,9,10,11].every(i => selectedViews.has(i));
+  let html = MONTHS_SHORT.map((m, i) =>
+    `<button class="pill ${selectedViews.has(i) ? "active" : ""}" data-view="${i}" title="Toggle ${MONTHS_EN[i]}">${selectedViews.has(i) ? "✓ " : ""}${m}</button>`
+  ).join("");
+  html += `<button class="pill ramadan-pill ${selectedViews.has("ramadan") ? "active" : ""}" data-view="ramadan" title="Toggle dedicated Ramadan 1448 sheet">${selectedViews.has("ramadan") ? "✓ " : ""}🌙 Ramadan 1448</button>`;
+  html += `<button class="pill all-pill" id="btnSelectAll">${allMonthsSelected ? "Unselect All" : "Select All"}</button>`;
+  html += `<button class="pill clear-pill" id="btnClear">Clear</button>`;
+  html += `<span class="selection-count">${selectedViews.size} page${selectedViews.size === 1 ? "" : "s"} selected</span>`;
+  wrap.innerHTML = html;
+
+  wrap.querySelectorAll("button[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.view === "ramadan" ? "ramadan" : parseInt(btn.dataset.view, 10);
+      if (selectedViews.has(val)) {
+        if (selectedViews.size > 1) selectedViews.delete(val);
+      } else {
+        selectedViews.add(val);
+      }
+      render();
+    });
+  });
+
+  document.getElementById("btnSelectAll").addEventListener("click", () => {
+    if (allMonthsSelected) {
+      selectedViews.clear();
+      selectedViews.add(0);
+    } else {
+      for (let i = 0; i < 12; i++) selectedViews.add(i);
+    }
+    render();
+  });
+
+  document.getElementById("btnClear").addEventListener("click", () => {
+    selectedViews.clear();
+    selectedViews.add(0);
+    render();
+  });
+}
+
+function render() {
+  renderPills();
+  const printBtn = document.getElementById("btnPrint");
+  if (printBtn) {
+    const n = selectedViews.size;
+    printBtn.textContent = `🖨 Print / Save PDF (${n} page${n === 1 ? "" : "s"})`;
+  }
+  const container = document.getElementById("sheets");
+  const ordered = [];
+  if (selectedViews.has("ramadan")) ordered.push("ramadan");
+  for (let i = 0; i < 12; i++) {
+    if (selectedViews.has(i)) ordered.push(i);
+  }
+  container.innerHTML = ordered.map(v => {
+    if (v === "ramadan") {
+      const rRows = RAW_DATA.filter(r => isRamadanDay(r) || isEidFitr(r));
+      return buildSheet(
+        "Ramadan 1448 AH (2027)",
+        "إمساكية رمضان المبارك ١٤٤٨",
+        rRows,
+        RAMADAN_THEME,
+        { dedicatedRamadan: true }
+      );
+    }
+    const mRows = RAW_DATA.filter(r => parseInt(r.d.split("-")[1], 10) === v + 1);
+    return buildSheet(`${MONTHS_EN[v]} 2027`, `أوقات الصلاة — ${MONTHS_AR[v]} 2027`, mRows, MONTH_THEMES[v]);
+  }).join("");
+}
+
+function downloadCsv() {
+  const header = ["Date","Day","Hijri Date","TZ","Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha","Notes"];
+  const lines = [header.join(",")];
+  for (const r of RAW_DATA) {
+    const dhuhrVal = opts.dhuhr4 ? addMinutes(r.dhuhr, 4) : r.dhuhr;
+    const maghribVal = opts.maghrib5 ? addMinutes(r.sunset, 5) : r.sunset;
+    const notes = [];
+    if (isEidFitr(r)) notes.push("Eid al-Fitr*");
+    if (isEidAdha(r)) notes.push("Eid al-Adha*");
+    if (isArafah(r)) notes.push("Arafah*");
+    if (isRamadanDay(r)) notes.push(`Ramadan ${getRamadanDayNum(r)}`);
+    if (r.w === "Friday") notes.push("Jumuah");
+    const row = [
+      r.d, r.w, `"${r.h}"`, r.tz,
+      formatTime(r.fajr), formatTime(r.sun), formatTime(dhuhrVal),
+      formatTime(r.asr), formatTime(maghribVal), formatTime(r.isha),
+      `"${notes.join("; ")}"`
+    ];
+    lines.push(row.join(","));
+  }
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "aberdeen_2027_prayer_times_custom.csv";
+  a.click();
+}
+
+document.getElementById("opt24h").addEventListener("change", e => { opts.use24h = e.target.checked; render(); });
+document.getElementById("optArabicDays").addEventListener("change", e => { opts.arabicDays = e.target.checked; render(); });
+document.getElementById("optHijri").addEventListener("change", e => { opts.showHijri = e.target.checked; render(); });
+document.getElementById("optMaghrib5").addEventListener("change", e => { opts.maghrib5 = e.target.checked; render(); });
+document.getElementById("optDhuhr4").addEventListener("change", e => { opts.dhuhr4 = e.target.checked; render(); });
+document.getElementById("optRamadanDecor").addEventListener("change", e => { opts.ramadanDecor = e.target.checked; render(); });
+document.getElementById("optSubtitle").addEventListener("input", e => { opts.subtitle = e.target.value; render(); });
+document.getElementById("btnCsv").addEventListener("click", downloadCsv);
+
+const elRamStart = document.getElementById("optRamStart");
+const elEidFitr  = document.getElementById("optEidFitr");
+const elEidAdha  = document.getElementById("optEidAdha");
+elRamStart.value = opts.ramStart;
+elEidFitr.value  = opts.eidFitr;
+elEidAdha.value  = opts.eidAdha;
+
+elRamStart.addEventListener("change", e => { if (e.target.value) { opts.ramStart = e.target.value; saveDates(); render(); } });
+elEidFitr.addEventListener("change",  e => { if (e.target.value) { opts.eidFitr  = e.target.value; saveDates(); render(); } });
+elEidAdha.addEventListener("change",  e => { if (e.target.value) { opts.eidAdha  = e.target.value; saveDates(); render(); } });
+document.getElementById("btnResetDates").addEventListener("click", () => {
+  opts.ramStart = DEFAULT_DATES.ramStart;
+  opts.eidFitr  = DEFAULT_DATES.eidFitr;
+  opts.eidAdha  = DEFAULT_DATES.eidAdha;
+  elRamStart.value = opts.ramStart;
+  elEidFitr.value  = opts.eidFitr;
+  elEidAdha.value  = opts.eidAdha;
+  saveDates();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
